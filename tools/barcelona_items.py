@@ -16,21 +16,21 @@ SECTIONS = [
 
 ITEMS = [
   # ---------------- SOUND & ELECTRONICS ----------------
-  dict(id="onkyo", section="sound", tier="go", price="€100",
+  dict(id="onkyo", section="sound", tier="keep", price="Set only: €567",
     title="Onkyo TX-SR373 5.1 AV receiver",
     photos=[("115514","Onkyo TX-SR373 front with remote"),("082922","Onkyo TX-SR373 front panel, display on"),("115520","Onkyo TX-SR373 back panel and speaker terminals")],
     text="The amp at the heart of my living-room setup: 5.1 channels, 4 HDMI inputs with 4K pass-through, Bluetooth for streaming from your phone, and a USB input. Comes with the remote.",
-    facts=[("Power","135 W per channel"),("Bought","May 2018"),("New price","about €350 when launched")]),
-  dict(id="q3020", section="sound", tier="go", price="€80",
+    facts=[("Power","135 W per channel"),("Bought","May 2018"),("New price","€350 at launch")]),
+  dict(id="q3020", section="sound", tier="keep", price="Set only: €567",
     title="Q Acoustics 3020 bookshelf speakers (pair)",
     photos=[("115506","Q Acoustics 3020 speakers either side of the subwoofer"),("115438","Q Acoustics 3020 speakers, front")],
     text="Compact British bookshelf speakers in graphite, famously good value: Wirecutter once picked them as the best bookshelf speakers for most people. Warm, full sound for a small or medium room.",
-    facts=[("Type","2-way passive, need an amplifier"),("Bought","May 2018"),("New price","about €150–250 a pair")]),
-  dict(id="polk", section="sound", tier="go", price="€180",
+    facts=[("Type","2-way passive, need an amplifier"),("Bought","May 2018"),("New price","about €250 a pair; the current 3020c is €490")]),
+  dict(id="polk", section="sound", tier="keep", price="Set only: €567",
     title="Polk Audio HTS 10 subwoofer",
     photos=[("115438","Polk HTS 10 subwoofer between the speakers"),("115506","Polk HTS 10 subwoofer with receiver on top")],
-    text="10-inch powered subwoofer that adds real depth to films and music. Front-firing, with volume, crossover and phase controls on the back. I'll include the RCA subwoofer cable.",
-    facts=[("Bought","October 2024"),("Paid","€359")]),
+    text="10-inch powered subwoofer that adds real depth to films and music. Front-firing, with volume, crossover and phase controls on the back. Comes with the RCA subwoofer cable.",
+    facts=[("Bought","October 2024"),("Paid","€359"),("New price","€449–499 today")]),
   dict(id="keychron", section="sound", tier="keep", price="€67",
     title="Keychron V3 Max wireless mechanical keyboard",
     photos=[("111158","Keychron V3 Max box, front"),("111151","Keychron V3 Max box")],
@@ -58,11 +58,11 @@ ITEMS = [
     facts=[("Condition","Not working as is; sold as seen")]),
 
   # ---------------- FITNESS ----------------
-  dict(id="powerblock", section="fitness", tier="go", price="€320",
+  dict(id="powerblock", section="fitness", tier="go", price="€400",
     title="PowerBlock Pro EXP adjustable dumbbells (pair)",
     photos=[("061425","Pair of PowerBlock Pro EXP dumbbells"),("061437","PowerBlock Pro EXP close-up"),("061459","Lifting a PowerBlock Pro EXP")],
-    text="A whole rack of dumbbells in the space of a shoebox. Move the selector pin to change the weight in seconds. Steel and urethane, built for gyms. Expandable with PowerBlock's Stage 2 and 3 kits.",
-    facts=[("Weight","2.3 to 22.7 kg (5–50 lb) per dumbbell"),("Bought","June 2021"),("Paid","€599; about €570 new today")]),
+    text="A whole rack of dumbbells in the space of a shoebox. Move the selector pin to change the weight in seconds. Steel and urethane, built for gyms. Includes the Stage 2 expansion kit. The three foam floor mats below come free with them.",
+    facts=[("Weight","1 to 32 kg per dumbbell (with the Stage 2 kit)"),("Bought","2021, expansion kit added later"),("New price","about €790 for the 1–32 kg set")]),
   dict(id="dipbelt", section="fitness", tier="go", price="€12",
     title="EVO Fitness dip belt with chain",
     photos=[("061538","EVO Fitness dip belt with chain"),("061544","Dip belt, padded side")],
@@ -83,11 +83,11 @@ ITEMS = [
     photos=[("111846","Suspension training straps hanging from a door anchor")],
     text="TRX-style straps that turn any door into a full-body gym: rows, push-ups, lunges and more.",
     facts=[]),
-  dict(id="mats", section="fitness", tier="go", price="€70",
-    title="JOWY 2.5 cm tatami puzzle mats",
+  dict(id="mats", section="fitness", tier="go", price="Free with the PowerBlocks",
+    title="JOWY 2.5 cm tatami puzzle mats (3)",
     photos=[("075356","JOWY interlocking tatami mats, stacked")],
-    text="Thick interlocking foam mats with edge pieces: a proper floor for home workouts, stretching or martial arts, and they protect the floor under weights.",
-    facts=[("Thickness","2.5 cm"),("Bought","August 2021"),("Paid","€170 for 6 m²")]),
+    text="Three thick interlocking foam mats: a proper floor for home workouts and stretching, and they protect the floor under weights. Free to whoever buys the PowerBlock dumbbells.",
+    facts=[("Thickness","2.5 cm"),("Condition","A bit of the surface covering is chipping off, but they work great")]),
   dict(id="juggling", section="fitness", tier="keep", price="€19",
     title="Juggling clubs (set of 3)",
     photos=[("115642","Three juggling clubs: green, blue and red")],
@@ -220,6 +220,12 @@ ITEMS = [
     text="A long black extension cable, a white 3-socket power strip and a plug adapter. €10 for the lot, or ask about single pieces.",
     facts=[]),
 
+  dict(id="parkla", section="home", tier="go", price="€1",
+    title="IKEA PÄRKLA storage case",
+    photos=[("111252","IKEA PÄRKLA storage case")],
+    text="Zip-top fabric storage case for clothes, bedding or under-bed storage.",
+    facts=[("Size","55 × 49 × 19 cm")]),
+
   # ---------------- BOOKS ----------------
   dict(id="books", section="books", tier="go", price="€2 each",
     title="Language learning and Catalan books",
@@ -230,12 +236,12 @@ ITEMS = [
 
 # Bundle boxes, shown right after the item named in "after".
 BUNDLES = [
-  dict(after="polk", title="Whole sound system: €330",
-       text="Onkyo receiver, Q Acoustics speakers and Polk subwoofer, with the speaker and subwoofer cables. Plug in a TV and you're done."),
+  dict(after="polk", title="Complete sound system: €567",
+       text="Sold as a set only: Onkyo receiver, Q Acoustics 3020 speakers and Polk HTS 10 subwoofer, with the speaker and subwoofer cables. Plug in a TV and you're done. Bought new today, a comparable setup costs about €1,100."),
   dict(after="hario", title="Coffee bundle: €49",
        text="Gooseneck kettle, OXO cold brew maker and Hario cold brew pot."),
-  dict(after="mats", title="Home gym bundle: €390",
-       text="PowerBlocks, dip belt, hip thrust belt, ab roller, suspension straps and the floor mats."),
+  dict(after="mats", title="Home gym bundle: €420",
+       text="PowerBlocks (with the free floor mats), dip belt, hip thrust belt, ab roller and suspension straps."),
 ]
 
 UPDATED = "5 December 2026"

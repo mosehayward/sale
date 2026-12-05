@@ -50,7 +50,7 @@ def article(it):
     {hint}
     <div class="top">
       <h3>{e(it['title'])}</h3>
-      <div class="price">{e(it['price'])}</div>
+      <div class="price{' small' if len(it['price'])>8 else ''}">{e(it['price'])}</div>
     </div>
     <span class="status">{'Sold' if sold else 'Available'}</span>
     <p>{e(it['text'])}</p>
@@ -109,6 +109,7 @@ page = f'''<!DOCTYPE html>
   .hint{{font-size:13px;color:var(--ink-soft);margin:2px 0 12px}}
   .top{{display:flex;justify-content:space-between;align-items:baseline;gap:14px}}
   .price{{font-family:"Young Serif",Georgia,serif;font-size:26px;white-space:nowrap}}
+  .price.small{{font-size:17px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;color:var(--ink-soft)}}
   .status{{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ground);padding:2px 8px;border-radius:3px}}
   .item.sold .price{{text-decoration:line-through;color:var(--ink-soft)}}
   .item.sold .status{{background:var(--ink);color:var(--paper)}}
@@ -131,9 +132,9 @@ page = f'''<!DOCTYPE html>
   <p class="sub">I'm selling my flat and moving, so lots of good things need new homes.</p>
 
   <div class="info">
-    <p><strong>Pickup only</strong> in Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.</p>
-    <p>Cash or Bizum at pickup. Prices are open to reasonable offers, and buying several things gets you a better deal.</p>
-    <p>Contact: <a href="https://wa.me/351923225426">+351 923 225 426</a> (WhatsApp) · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
+    <p><strong>Pickup only</strong> on Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.</p>
+    <p>Cash or Bizum at pickup. Unless noted, everything is in excellent condition and works like new.</p>
+    <p>Contact: <a href="tel:+34643875410">+34 643 875 410</a> (call or <a href="https://wa.me/34643875410">WhatsApp</a>) · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
   </div>
 
   <nav aria-label="Sections">{''.join(nav)}</nav>
