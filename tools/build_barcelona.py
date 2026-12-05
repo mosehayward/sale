@@ -43,7 +43,9 @@ def article(it):
         lazy = '' if it is ITEMS[0] else ' loading="lazy"'
         imgs.append(f'<a href="images/{name}" target="_blank"><img src="images/{name}" alt="{e(alt)}" width="{w}" height="{h}"{lazy}></a>')
     hint = '<div class="hint">Swipe for more photos, tap to enlarge</div>' if len(imgs) > 1 else '<div class="hint">Tap to enlarge</div>'
-    facts = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in it["facts"])
+    dl = lambda fs: f'<dl>{"".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in fs)}</dl>' if fs else ''
+    facts = it["facts"]
+    parts = "".join(f'<div class="part"><h4>{e(p["title"])}</h4><p>{e(p["text"])}</p>{dl(p.get("facts", []))}</div>' for p in it.get("parts", []))
     return f'''
   <article class="item{' sold' if sold else ''}" id="{it['id']}">
     <div class="gallery">{''.join(imgs)}</div>
@@ -54,7 +56,8 @@ def article(it):
     </div>
     <span class="status">{'Sold' if sold else 'Available'}</span>
     <p>{e(it['text'])}</p>
-    {f'<dl>{facts}</dl>' if facts else ''}
+    {dl(facts)}
+    {parts}
   </article>'''
 
 nav, body = [], []
@@ -66,9 +69,12 @@ for sid, label in SECTIONS:
     nav.append(f'<a href="#{sid}">{e(label)} <span>{avail}</span></a>')
     body.append(f'\n  <section id="{sid}">\n  <h2>{e(label)}</h2>')
     for it in its:
+        for b in BUNDLES:
+            if b.get("before") == it["id"]:
+                body.append(f'\n  <div class="bundle"><strong>{e(b["title"])}</strong><br>{e(b["text"])}</div>')
         body.append(article(it))
         for b in BUNDLES:
-            if b["after"] == it["id"]:
+            if b.get("after") == it["id"]:
                 body.append(f'\n  <div class="bundle"><strong>{e(b["title"])}</strong><br>{e(b["text"])}</div>')
     body.append("\n  </section>")
 
@@ -78,7 +84,7 @@ page = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For sale in Barcelona – Mose Hayward</title>
-<meta name="description" content="Hi-fi, PowerBlock dumbbells, sous vide, kitchen gear, leather bags and more. Pickup in El Born / Sant Pere, Barcelona.">
+<meta name="description" content="Stereo system, PowerBlock dumbbells, sous vide, kitchen gear, leather bags and more. Pickup in El Born / Sant Pere, Barcelona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -102,7 +108,12 @@ page = f'''<!DOCTYPE html>
   nav a{{flex:0 0 auto;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--ink-soft)}}
   nav a span{{color:var(--accent);font-weight:700}}
   nav a:hover{{background:var(--glow)}}
-  .item{{margin-top:36px}}
+  .item{{margin-top:40px;padding-top:32px;border-top:3px double var(--line)}}
+  h2+.item,h2+.bundle{{border-top:0;padding-top:0}}
+  .bundle+.item{{border-top:0;padding-top:0}}
+  .part{{margin-top:18px;padding-left:14px;border-left:3px solid var(--ground)}}
+  h4{{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:19px;margin:0}}
+  .part p{{margin:4px 0}}
   .gallery{{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}}
   .gallery a{{flex:0 0 auto;scroll-snap-align:start}}
   .gallery img{{display:block;height:300px;width:auto;border-radius:3px}}
@@ -134,7 +145,7 @@ page = f'''<!DOCTYPE html>
   <div class="info">
     <p><strong>Pickup only</strong> on Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.</p>
     <p>Cash or Bizum at pickup. Unless noted, everything is in excellent condition and works like new.</p>
-    <p>Contact: <a href="tel:+34643875410">+34 643 875 410</a> (call or <a href="https://wa.me/34643875410">WhatsApp</a>) · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
+    <p>Contact: <a href="tel:+34643875410">+34 643 875 410</a> (call or <a href="https://wa.me/34643875410">WhatsApp</a>) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
   </div>
 
   <nav aria-label="Sections">{''.join(nav)}</nav>
