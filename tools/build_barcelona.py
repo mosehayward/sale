@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Builds barcelona/index.html and barcelona/images/ from tools/barcelona_items.py.
 Usage: python3 tools/build_barcelona.py /path/to/photos [/more/photos ...]
+Text is in English in barcelona_items.py; Spanish and Catalan come from barcelona_i18n.py.
 Items with review=True get a yellow highlight (for Mose to check); remove the flag once approved.
 Photos are auto-rotated, resized to 1600 px and stripped of EXIF (including GPS)."""
-import html, os, sys, shutil
+import html, os, re, sys, shutil
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from barcelona_items import SECTIONS, ITEMS, BUNDLES, UPDATED  # noqa: E402
+from barcelona_items import SECTIONS, SECTION_NOTES, ITEMS, BUNDLES, UPDATED  # noqa: E402
+from barcelona_i18n import UI, T  # noqa: E402
 
 OUT = os.path.join(ROOT, "barcelona")
 IMG = os.path.join(OUT, "images")
@@ -39,27 +41,61 @@ os.makedirs(IMG, exist_ok=True)
 if not os.path.exists(os.path.join(IMG, "mose.jpg")):
     shutil.copy(os.path.join(ROOT, "lisbon", "images", "mose.jpg"), IMG)
 
+LANGS = ("en", "es", "ca")
+missing = set()
+
+def euro_after(s):
+    # Spanish/Catalan style: 567 € instead of €567
+    return re.sub(r"€\s?([\d.,–-]+)", lambda m: m.group(1).replace(",", ".") + " €", s)
+
+def L(s, inline=True):
+    """English string -> three language spans."""
+    if s in T:
+        es, ca = T[s]
+    else:
+        if re.search(r"[A-Za-z]{3,}", s):
+            missing.add(s)
+        es = ca = euro_after(s)
+    tag = "span"
+    return "".join(f'<{tag} lang="{l}">{e(v)}</{tag}>' for l, v in zip(LANGS, (s, es, ca)))
+
+def U(key, **kw):
+    """UI string (may contain HTML) -> three language spans."""
+    return "".join(f'<span lang="{l}">{v.format(**kw)}</span>' for l, v in zip(LANGS, UI[key]))
+
+used_images = {"mose.jpg"}
+
 def article(it):
     sold = it.get("sold")
     imgs = []
     for n, (stem, alt) in enumerate(it["photos"], 1):
         name, w, h = image_for(it["id"], n, stem)
+        used_images.add(name)
         lazy = '' if it is ITEMS[0] else ' loading="lazy"'
         imgs.append(f'<a href="images/{name}" target="_blank"><img src="images/{name}" alt="{e(alt)}" width="{w}" height="{h}"{lazy}></a>')
-    hint = '<div class="hint">Swipe for more photos, tap to enlarge</div>' if len(imgs) > 1 else '<div class="hint">Tap to enlarge</div>'
-    dl = lambda fs: f'<dl>{"".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in fs)}</dl>' if fs else ''
+    k = len(imgs)
+    if k > 1:
+        gallery = (f'<div class="gwrap"><div class="gallery">{"".join(imgs)}</div>'
+                   f'<button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button>'
+                   f'<button type="button" class="gbtn gnext" aria-label="Next photo">›</button>'
+                   f'<span class="gcount">1 / {k}</span></div>')
+        hint = f'<div class="hint more">{U("photos", n=k)}</div>'
+    else:
+        gallery = f'<div class="gallery">{imgs[0]}</div>'
+        hint = f'<div class="hint">{U("tap")}</div>'
+    dl = lambda fs: f'<dl>{"".join(f"<dt>{L(a)}</dt><dd>{L(b)}</dd>" for a, b in fs)}</dl>' if fs else ''
     facts = it["facts"]
-    parts = "".join(f'<div class="part"><h4>{e(p["title"])}</h4><p>{e(p["text"])}</p>{dl(p.get("facts", []))}</div>' for p in it.get("parts", []))
+    parts = "".join(f'<div class="part"><h4>{L(p["title"])}</h4><p>{L(p["text"])}</p>{dl(p.get("facts", []))}</div>' for p in it.get("parts", []))
     return f'''
   <article class="item{' sold' if sold else ''}{' review' if it.get('review') else ''}" id="{it['id']}">
-    <div class="gallery">{''.join(imgs)}</div>
+    {gallery}
     {hint}
     <div class="top">
-      <h3>{e(it['title'])}</h3>
-      <div class="price{' small' if len(it['price'])>8 else ''}">{e(it['price'])}</div>
+      <h3>{L(it['title'])}</h3>
+      <div class="price{' small' if len(it['price'])>8 else ''}">{L(it['price'])}</div>
     </div>
-    <span class="status">{'Sold' if sold else 'Available'}</span>
-    <p>{e(it['text'])}</p>
+    <span class="status">{U('sold') if sold else U('available')}</span>
+    <p>{L(it['text'])}</p>
     {dl(facts)}
     {parts}
   </article>'''
@@ -70,16 +106,18 @@ for sid, label in SECTIONS:
     if not its:
         continue
     avail = sum(1 for i in its if not i.get("sold"))
-    nav.append(f'<a href="#{sid}">{e(label)} <span>{avail}</span></a>')
-    body.append(f'\n  <section id="{sid}">\n  <h2>{e(label)}</h2>')
+    nav.append(f'<a href="#{sid}">{L(label)} <b>{avail}</b></a>')
+    body.append(f'\n  <section id="{sid}">\n  <h2>{L(label)}</h2>')
+    if sid in SECTION_NOTES:
+        body.append(f'\n  <p class="snote">{L(SECTION_NOTES[sid])}</p>')
     for it in its:
         for b in BUNDLES:
             if b.get("before") == it["id"]:
-                body.append(f'\n  <div class="bundle"><strong>{e(b["title"])}</strong><br>{e(b["text"])}</div>')
+                body.append(f'\n  <div class="bundle"><strong>{L(b["title"])}</strong><br>{L(b["text"])}</div>')
         body.append(article(it))
         for b in BUNDLES:
             if b.get("after") == it["id"]:
-                body.append(f'\n  <div class="bundle"><strong>{e(b["title"])}</strong><br>{e(b["text"])}</div>')
+                body.append(f'\n  <div class="bundle"><strong>{L(b["title"])}</strong><br>{L(b["text"])}</div>')
     body.append("\n  </section>")
 
 page = f'''<!DOCTYPE html>
@@ -110,12 +148,27 @@ page = f'''<!DOCTYPE html>
   .info p{{margin:2px 0}}
   nav{{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}}
   nav a{{flex:0 0 auto;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--ink-soft)}}
-  nav a span{{color:var(--accent);font-weight:700}}
+  nav a b{{color:var(--accent);font-weight:700}}
+  .bar{{display:flex;justify-content:space-between;align-items:center;gap:12px}}
+  .lang{{display:flex;gap:4px}}
+  .lang button{{font:inherit;font-size:14px;font-weight:500;background:none;border:1px solid var(--line);color:var(--ink-soft);padding:4px 12px;border-radius:4px;cursor:pointer}}
+  .lang button[aria-pressed="true"]{{background:var(--espresso);border-color:var(--espresso);color:var(--paper)}}
+  html:not([lang="en"]) [lang="en"],html:not([lang="es"]) [lang="es"],html:not([lang="ca"]) [lang="ca"]{{display:none}}
+  .snote{{margin:12px 0 0;color:var(--ink-soft)}}
+  .gwrap{{position:relative}}
+  .gwrap::after{{content:"";position:absolute;top:0;right:0;bottom:6px;width:48px;background:linear-gradient(to right,transparent,rgba(30,18,8,.35));pointer-events:none;border-radius:0 3px 3px 0}}
+  .gwrap.end::after{{display:none}}
+  .gbtn{{position:absolute;top:calc(50% - 26px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(51,25,12,.85);color:#fff;font-size:30px;line-height:40px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}}
+  .gprev{{left:8px}} .gnext{{right:8px}}
+  .gbtn[hidden]{{display:none}}
+  .gcount{{position:absolute;left:8px;top:8px;z-index:2;background:rgba(51,25,12,.85);color:#fff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:12px}}
+  .hint.more{{font-weight:700;color:var(--espresso)}}
   nav a:hover{{background:var(--glow)}}
   .item{{margin-top:40px;padding-top:32px;border-top:3px double var(--line)}}
   h2+.item,h2+.bundle{{border-top:0;padding-top:0}}
   .bundle+.item{{border-top:0;padding-top:0}}
   .item.review{{background:#FFF27A;margin-left:-14px;margin-right:-14px;padding:24px 14px 14px;border-radius:4px}}
+  h2+.snote+.item,h2+.snote+.bundle{{border-top:0;padding-top:0;margin-top:20px}}
   .part{{margin-top:18px;padding-left:14px;border-left:3px solid var(--ground)}}
   h4{{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:19px;margin:0}}
   .part p{{margin:4px 0}}
@@ -142,15 +195,22 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-  <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="64" height="64"><span>Mose Hayward</span></div>
+  <div class="bar">
+    <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="64" height="64"><span>Mose Hayward</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+      <button type="button" data-set="ca" aria-pressed="false">CA</button>
+    </div>
+  </div>
 
-  <h1>For sale in Barcelona</h1>
-  <p class="sub">I'm selling my flat and moving, so lots of good things need new homes.</p>
+  <h1>{U('h1')}</h1>
+  <p class="sub">{U('sub')}</p>
 
   <div class="info">
-    <p><strong>Pickup only</strong> on Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.</p>
-    <p>Cash or Bizum at pickup. Unless noted, everything is in excellent condition and works like new.</p>
-    <p>Contact: <a href="tel:+34643875410">+34 643 875 410</a> (call or <a href="https://wa.me/34643875410">WhatsApp</a>) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
+    <p>{U('pickup')}</p>
+    <p>{U('pay')}</p>
+    <p>{U('contact')} <a href="tel:+34643875410">+34 643 875 410</a> ({U('callwa')} <a href="https://wa.me/34643875410">WhatsApp</a>) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
   </div>
 
   <nav aria-label="Sections">{''.join(nav)}</nav>
@@ -159,13 +219,50 @@ page = f'''<!DOCTYPE html>
   <!-- FREE STUFF section goes here later -->
 
   <footer>
-    <p>Last updated {e(UPDATED)}. If an item is listed as available, it's still available.</p>
-    <p>Also selling in Lisbon: <a href="../lisbon/">see what's there</a>.</p>
+    <p>{U('updated')}</p>
+    <p>{U('lisbon')}</p>
   </footer>
 </div>
+<script>
+(function(){{
+  var html=document.documentElement, btns=document.querySelectorAll('.lang button');
+  var titles={{en:{UI['title'][0]!r},es:{UI['title'][1]!r},ca:{UI['title'][2]!r}}};
+  function set(l){{
+    html.lang=l; document.title=titles[l];
+    btns.forEach(function(b){{b.setAttribute('aria-pressed', b.dataset.set===l?'true':'false')}});
+    try{{localStorage.setItem('lang',l)}}catch(e){{}}
+  }}
+  var saved=null; try{{saved=localStorage.getItem('lang')}}catch(e){{}}
+  var q=new URLSearchParams(location.search).get('lang');
+  var nav=(navigator.language||'').toLowerCase();
+  var guess=nav.indexOf('ca')===0?'ca':nav.indexOf('es')===0?'es':'en';
+  set(titles[q]?q:(titles[saved]?saved:guess));
+  btns.forEach(function(b){{b.addEventListener('click',function(){{set(b.dataset.set)}})}});
+
+  document.querySelectorAll('.gwrap').forEach(function(w){{
+    var g=w.querySelector('.gallery'), prev=w.querySelector('.gprev'), next=w.querySelector('.gnext'), cnt=w.querySelector('.gcount');
+    var items=g.querySelectorAll('a'), n=items.length;
+    function idx(){{var x=g.scrollLeft,best=0;items.forEach(function(a,i){{if(a.offsetLeft-g.offsetLeft<=x+20)best=i}});return best}}
+    function update(){{
+      var atEnd=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;
+      var i=atEnd?n-1:idx();
+      cnt.textContent=(i+1)+' / '+n;
+      prev.hidden=g.scrollLeft<=4; next.hidden=atEnd; w.classList.toggle('end',atEnd);
+    }}
+    function go(d){{var i=Math.max(0,Math.min(n-1,idx()+d));g.scrollTo({{left:items[i].offsetLeft-g.offsetLeft,behavior:'smooth'}})}}
+    prev.addEventListener('click',function(){{go(-1)}}); next.addEventListener('click',function(){{go(1)}});
+    g.addEventListener('scroll',update,{{passive:true}}); window.addEventListener('resize',update); update();
+  }});
+}})();
+</script>
 </body>
 </html>
 '''
 with open(os.path.join(OUT, "index.html"), "w") as f:
     f.write(page)
+for f in os.listdir(IMG):
+    if f not in used_images:
+        os.remove(os.path.join(IMG, f))
 print("items:", len(ITEMS), "images:", len(os.listdir(IMG)))
+for m in sorted(missing):
+    print("NO TRANSLATION:", m)

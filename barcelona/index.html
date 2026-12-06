@@ -26,12 +26,27 @@
   .info p{margin:2px 0}
   nav{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
   nav a{flex:0 0 auto;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--ink-soft)}
-  nav a span{color:var(--accent);font-weight:700}
+  nav a b{color:var(--accent);font-weight:700}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .lang{display:flex;gap:4px}
+  .lang button{font:inherit;font-size:14px;font-weight:500;background:none;border:1px solid var(--line);color:var(--ink-soft);padding:4px 12px;border-radius:4px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--paper)}
+  html:not([lang="en"]) [lang="en"],html:not([lang="es"]) [lang="es"],html:not([lang="ca"]) [lang="ca"]{display:none}
+  .snote{margin:12px 0 0;color:var(--ink-soft)}
+  .gwrap{position:relative}
+  .gwrap::after{content:"";position:absolute;top:0;right:0;bottom:6px;width:48px;background:linear-gradient(to right,transparent,rgba(30,18,8,.35));pointer-events:none;border-radius:0 3px 3px 0}
+  .gwrap.end::after{display:none}
+  .gbtn{position:absolute;top:calc(50% - 26px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(51,25,12,.85);color:#fff;font-size:30px;line-height:40px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .gprev{left:8px} .gnext{right:8px}
+  .gbtn[hidden]{display:none}
+  .gcount{position:absolute;left:8px;top:8px;z-index:2;background:rgba(51,25,12,.85);color:#fff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:12px}
+  .hint.more{font-weight:700;color:var(--espresso)}
   nav a:hover{background:var(--glow)}
   .item{margin-top:40px;padding-top:32px;border-top:3px double var(--line)}
   h2+.item,h2+.bundle{border-top:0;padding-top:0}
   .bundle+.item{border-top:0;padding-top:0}
   .item.review{background:#FFF27A;margin-left:-14px;margin-right:-14px;padding:24px 14px 14px;border-radius:4px}
+  h2+.snote+.item,h2+.snote+.bundle{border-top:0;padding-top:0;margin-top:20px}
   .part{margin-top:18px;padding-left:14px;border-left:3px solid var(--ground)}
   h4{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:19px;margin:0}
   .part p{margin:4px 0}
@@ -58,719 +73,718 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="64" height="64"><span>Mose Hayward</span></div>
-
-  <h1>For sale in Barcelona</h1>
-  <p class="sub">I'm selling my flat and moving, so lots of good things need new homes.</p>
-
-  <div class="info">
-    <p><strong>Pickup only</strong> on Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.</p>
-    <p>Cash or Bizum at pickup. Unless noted, everything is in excellent condition and works like new.</p>
-    <p>Contact: <a href="tel:+34643875410">+34 643 875 410</a> (call or <a href="https://wa.me/34643875410">WhatsApp</a>) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
+  <div class="bar">
+    <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="64" height="64"><span>Mose Hayward</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+      <button type="button" data-set="ca" aria-pressed="false">CA</button>
+    </div>
   </div>
 
-  <nav aria-label="Sections"><a href="#sound">Sound &amp; electronics <span>11</span></a><a href="#fitness">Fitness <span>7</span></a><a href="#kitchen">Kitchen &amp; coffee <span>18</span></a><a href="#bags">Bags &amp; leather <span>6</span></a><a href="#home">Home &amp; leisure <span>14</span></a><a href="#books">Books <span>1</span></a></nav>
+  <h1><span lang="en">For sale in Barcelona</span><span lang="es">En venta en Barcelona</span><span lang="ca">En venda a Barcelona</span></h1>
+  <p class="sub"><span lang="en">I'm selling my flat and moving, so lots of good things need new homes.</span><span lang="es">Vendo mi piso y me mudo, así que muchas cosas buenas buscan nuevo hogar.</span><span lang="ca">Venc el pis i em mudo, així que moltes coses bones busquen casa nova.</span></p>
 
-  <section id="sound">
-  <h2>Sound &amp; electronics</h2>
-  <article class="item review" id="stereo">
-    <div class="gallery"><a href="images/stereo-01.jpg" target="_blank"><img src="images/stereo-01.jpg" alt="Complete system: receiver on the subwoofer, speakers either side" width="1600" height="1200"></a><a href="images/stereo-02.jpg" target="_blank"><img src="images/stereo-02.jpg" alt="Onkyo TX-SR373 front with remote" width="1600" height="1200"></a><a href="images/stereo-03.jpg" target="_blank"><img src="images/stereo-03.jpg" alt="Onkyo TX-SR373 front panel, display on" width="1600" height="1200"></a><a href="images/stereo-04.jpg" target="_blank"><img src="images/stereo-04.jpg" alt="Onkyo TX-SR373 back panel and speaker terminals" width="1600" height="1200"></a><a href="images/stereo-05.jpg" target="_blank"><img src="images/stereo-05.jpg" alt="Speakers and subwoofer" width="1600" height="1200"></a><a href="images/stereo-06.jpg" target="_blank"><img src="images/stereo-06.jpg" alt="Speaker cable roll and banana plugs" width="1600" height="1200"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+  <div class="info">
+    <p><span lang="en"><strong>Pickup only</strong> on Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.</span><span lang="es"><strong>Solo recogida en mano</strong> en el Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). Quinto piso sin ascensor: ven con alguien para las cosas pesadas.</span><span lang="ca"><strong>Només recollida en mà</strong> al carrer Carders, Sant Pere / Santa Caterina, el Born (Ciutat Vella). Cinquè pis sense ascensor: vine amb algú per a les coses pesades.</span></p>
+    <p><span lang="en">Cash or Bizum at pickup. Unless noted, everything is in excellent condition and works like new.</span><span lang="es">Efectivo o Bizum al recoger. Salvo que se indique lo contrario, todo está en excelente estado y funciona como nuevo.</span><span lang="ca">Efectiu o Bizum en recollir-ho. Si no s'indica el contrari, tot està en excel·lent estat i funciona com nou.</span></p>
+    <p><span lang="en">Contact:</span><span lang="es">Contacto:</span><span lang="ca">Contacte:</span> <a href="tel:+34643875410">+34 643 875 410</a> (<span lang="en">call or</span><span lang="es">llamada o</span><span lang="ca">trucada o</span> <a href="https://wa.me/34643875410">WhatsApp</a>) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
+  </div>
+
+  <nav aria-label="Sections"><a href="#stereo"><span lang="en">Stereo system</span><span lang="es">Equipo de sonido</span><span lang="ca">Equip de so</span> <b>1</b></a><a href="#fitness"><span lang="en">Fitness</span><span lang="es">Fitness</span><span lang="ca">Fitness</span> <b>7</b></a><a href="#sound"><span lang="en">Electronics</span><span lang="es">Electrónica</span><span lang="ca">Electrònica</span> <b>10</b></a><a href="#kitchen"><span lang="en">Kitchen &amp; coffee</span><span lang="es">Cocina y café</span><span lang="ca">Cuina i cafè</span> <b>17</b></a><a href="#bags"><span lang="en">Bags &amp; leather</span><span lang="es">Bolsas y piel</span><span lang="ca">Bosses i pell</span> <b>6</b></a><a href="#home"><span lang="en">Home &amp; leisure</span><span lang="es">Hogar y ocio</span><span lang="ca">Llar i lleure</span> <b>14</b></a><a href="#books"><span lang="en">Books</span><span lang="es">Libros</span><span lang="ca">Llibres</span> <b>1</b></a></nav>
+
+  <section id="stereo">
+  <h2><span lang="en">Stereo system</span><span lang="es">Equipo de sonido</span><span lang="ca">Equip de so</span></h2>
+  <article class="item" id="stereo">
+    <div class="gwrap"><div class="gallery"><a href="images/stereo-01.jpg" target="_blank"><img src="images/stereo-01.jpg" alt="Complete system: receiver on the subwoofer, speakers either side" width="1600" height="1200"></a><a href="images/stereo-02.jpg" target="_blank"><img src="images/stereo-02.jpg" alt="Onkyo TX-SR373 front with remote" width="1600" height="1200"></a><a href="images/stereo-03.jpg" target="_blank"><img src="images/stereo-03.jpg" alt="Onkyo TX-SR373 front panel, display on" width="1600" height="1200"></a><a href="images/stereo-04.jpg" target="_blank"><img src="images/stereo-04.jpg" alt="Onkyo TX-SR373 back panel and speaker terminals" width="1600" height="1200"></a><a href="images/stereo-05.jpg" target="_blank"><img src="images/stereo-05.jpg" alt="Speakers and subwoofer" width="1600" height="1200"></a><a href="images/stereo-06.jpg" target="_blank"><img src="images/stereo-06.jpg" alt="Speaker cable roll and banana plugs" width="1600" height="1200"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 6</span></div>
+    <div class="hint more"><span lang="en">6 photos: swipe sideways or use the arrows</span><span lang="es">6 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">6 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Complete stereo system: Onkyo + Q Acoustics + Polk</h3>
-      <div class="price">€567</div>
+      <h3><span lang="en">Complete stereo system: Onkyo + Q Acoustics + Polk</span><span lang="es">Equipo de sonido completo: Onkyo + Q Acoustics + Polk</span><span lang="ca">Equip de so complet: Onkyo + Q Acoustics + Polk</span></h3>
+      <div class="price"><span lang="en">€567</span><span lang="es">567 €</span><span lang="ca">567 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Sold as a set only. A receiver, two bookshelf speakers, a subwoofer and all the cabling, so you can plug in a TV or stream from your phone the day you take it home.</p>
-    <dl><dt>New price</dt><dd>about €1,100 for a comparable new setup today</dd></dl>
-    <div class="part"><h4>Onkyo TX-SR373 5.1 AV receiver</h4><p>5.1 channels, 4 HDMI inputs with 4K pass-through, Bluetooth and USB. Comes with the remote.</p><dl><dt>Power</dt><dd>135 W per channel</dd><dt>Bought</dt><dd>May 2018</dd><dt>New price</dt><dd>€350 at launch</dd></dl></div><div class="part"><h4>Q Acoustics 3020 bookshelf speakers (pair)</h4><p>Compact British speakers in graphite, famously good value: Wirecutter once picked them as the best bookshelf speakers for most people. Warm, full sound for a small or medium room.</p><dl><dt>Bought</dt><dd>May 2018</dd><dt>New price</dt><dd>about €250 a pair; the current 3020c is €490</dd></dl></div><div class="part"><h4>Polk Audio HTS 10 subwoofer</h4><p>10-inch powered subwoofer that adds real depth to films and music, with volume, crossover and phase controls on the back.</p><dl><dt>Bought</dt><dd>October 2024</dd><dt>New price</dt><dd>€449–499 today</dd></dl></div><div class="part"><h4>Cables and connectors</h4><p>Plenty of good cable left over: AmazonBasics 16-gauge speaker cable (bought as a 30 m roll), AmazonBasics closed-screw banana plugs, and a 2.4 m AmazonBasics RCA subwoofer cable.</p><dl><dt>New price</dt><dd>about €28</dd></dl></div>
-  </article>
-  <article class="item" id="keychron">
-    <div class="gallery"><a href="images/keychron-01.jpg" target="_blank"><img src="images/keychron-01.jpg" alt="Keychron V3 Max box, front" width="1200" height="1600" loading="lazy"></a><a href="images/keychron-02.jpg" target="_blank"><img src="images/keychron-02.jpg" alt="Keychron V3 Max box" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
-    <div class="top">
-      <h3>Keychron V3 Max wireless mechanical keyboard</h3>
-      <div class="price">€81</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Tenkeyless (87-key) mechanical keyboard that works over Bluetooth, 2.4 GHz wireless or cable, with Mac and Windows. Gateron Brown switches (tactile, not clicky), hot-swappable, RGB backlight, volume knob. Barely used, in its original box.</p>
-    <dl><dt>Layout</dt><dd>US ANSI (bought in the US)</dd><dt>Bought</dt><dd>July 2025</dd><dt>New price</dt><dd>about €100–135</dd></dl>
-    
-  </article>
-  <article class="item review" id="monitor">
-    <div class="gallery"><a href="images/monitor-01.jpg" target="_blank"><img src="images/monitor-01.jpg" alt="ViewSonic 24-inch monitor, screen on" width="1600" height="1200" loading="lazy"></a><a href="images/monitor-02.jpg" target="_blank"><img src="images/monitor-02.jpg" alt="Monitor on its articulating wall arm" width="1600" height="1200" loading="lazy"></a><a href="images/monitor-03.jpg" target="_blank"><img src="images/monitor-03.jpg" alt="Back of the monitor: ports and VESA wall mount" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
-    <div class="top">
-      <h3>ViewSonic VX2485-MHU 24&quot; monitor + wall arm</h3>
-      <div class="price">€85</div>
-    </div>
-    <span class="status">Available</span>
-    <p>24-inch Full HD IPS monitor with HDMI and USB-C (charges your laptop and carries video over one cable), plus built-in speakers. Comes with the swivelling Perlegear wall arm it&#x27;s mounted on.</p>
-    <dl><dt>Bought</dt><dd>August 2021</dd><dt>Paid</dt><dd>€191 for the monitor</dd></dl>
-    
-  </article>
-  <article class="item" id="printer">
-    <div class="gallery"><a href="images/printer-01.jpg" target="_blank"><img src="images/printer-01.jpg" alt="Brother HL-L2350DW with spare toner and paper" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
-    <div class="top">
-      <h3>Brother HL-L2350DW laser printer + spare toner</h3>
-      <div class="price">€60</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Fast, reliable black-and-white laser printer with Wi-Fi and automatic double-sided printing. Comes with a spare toner cartridge and the paper you see in the photo.</p>
-    <dl><dt>Bought</dt><dd>December 2022, Brother official store</dd><dt>Paid</dt><dd>€131</dd></dl>
-    
-  </article>
-  <article class="item" id="router">
-    <div class="gallery"><a href="images/router-01.jpg" target="_blank"><img src="images/router-01.jpg" alt="TP-Link Archer C7 router, front" width="1200" height="1600" loading="lazy"></a><a href="images/router-02.jpg" target="_blank"><img src="images/router-02.jpg" alt="TP-Link Archer C7 with antennas" width="1200" height="1600" loading="lazy"></a><a href="images/router-03.jpg" target="_blank"><img src="images/router-03.jpg" alt="TP-Link Archer C7 label underneath" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
-    <div class="top">
-      <h3>TP-Link Archer C7 AC1750 Wi-Fi router</h3>
-      <div class="price">€15</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Dual-band gigabit router with three antennas. Handy as a second access point or to replace a weak ISP router. Comes with its power adapter.</p>
-    <dl><dt>Bought</dt><dd>April 2017</dd></dl>
-    
-  </article>
-  <article class="item" id="havit">
-    <div class="gallery"><a href="images/havit-01.jpg" target="_blank"><img src="images/havit-01.jpg" alt="Havit Bluetooth speaker with orange handle" width="1200" height="1600" loading="lazy"></a><a href="images/havit-02.jpg" target="_blank"><img src="images/havit-02.jpg" alt="Havit speaker ports under the cover" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
-    <div class="top">
-      <h3>Havit rugged Bluetooth speaker</h3>
-      <div class="price">€19</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Chunky portable speaker with a rope handle for the beach or the terrace. Charging port and inputs sit under a protective flap.</p>
-    
-    
-  </article>
-  <article class="item review" id="speaker2">
-    <div class="gallery"><a href="images/speaker2-01.jpg" target="_blank"><img src="images/speaker2-01.jpg" alt="Silver Bluetooth speaker" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
-    <div class="top">
-      <h3>Silver Bluetooth speaker</h3>
-      <div class="price">€15</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Compact table-top Bluetooth speaker in brushed silver.</p>
-    
-    
-  </article>
-  <article class="item review" id="shaver">
-    <div class="gallery"><a href="images/shaver-01.jpg" target="_blank"><img src="images/shaver-01.jpg" alt="Remington rotary head shaver" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
-    <div class="top">
-      <h3>Remington head shaver</h3>
-      <div class="price">€15</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Rotary shaver for a smooth shaved head, with its protective cap. Cleaned.</p>
-    
-    
-  </article>
-  <article class="item review" id="phonetripod">
-    <div class="gallery"><a href="images/phonetripod-01.jpg" target="_blank"><img src="images/phonetripod-01.jpg" alt="Extendable phone tripod and selfie stick" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
-    <div class="top">
-      <h3>RISEOFLE 180 cm phone tripod / selfie stick</h3>
-      <div class="price">€10</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Extends to 180 cm as a tripod or folds to a selfie stick, with a phone clamp and a wireless remote.</p>
-    <dl><dt>New price</dt><dd>about €14</dd></dl>
-    
-  </article>
-  <article class="item review" id="tripod">
-    <div class="gallery"><a href="images/tripod-01.jpg" target="_blank"><img src="images/tripod-01.jpg" alt="Tripod head and legs" width="1200" height="1600" loading="lazy"></a><a href="images/tripod-02.jpg" target="_blank"><img src="images/tripod-02.jpg" alt="Tripod in its carry bag" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
-    <div class="top">
-      <h3>Camera tripod with carry bag</h3>
-      <div class="price">€15</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Full-size tripod with a pan-and-tilt head, in a padded shoulder bag.</p>
-    
-    
-  </article>
-  <article class="item" id="ipod">
-    <div class="gallery"><a href="images/ipod-01.jpg" target="_blank"><img src="images/ipod-01.jpg" alt="Original iPod with its case partly open, plus cables" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
-    <div class="top">
-      <h3>Original Apple iPod (first generation), for repair</h3>
-      <div class="price">€25</div>
-    </div>
-    <span class="status">Available</span>
-    <p>The first iPod: the little gadget that changed the music world. It doesn&#x27;t charge properly over FireWire. I bought a tool to open it up (included) but didn&#x27;t find an obvious fault and abandoned the project. A fun one for whoever can bring it back to life. Comes with the cables in the bag.</p>
-    <dl><dt>Condition</dt><dd>Not working as is; sold as seen</dd></dl>
-    
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Sold as a set only. A receiver, two bookshelf speakers, a subwoofer and all the cabling, so you can plug in a TV or stream from your phone the day you take it home.</span><span lang="es">Solo se vende como conjunto. Un receptor, dos altavoces de estantería, un subwoofer y todo el cableado: el mismo día que te lo lleves puedes conectar la tele o poner música desde el móvil.</span><span lang="ca">Només es ven com a conjunt. Un receptor, dos altaveus de prestatgeria, un subwoofer i tot el cablejat: el mateix dia que t&#x27;ho emportis pots connectar-hi la tele o posar música des del mòbil.</span></p>
+    <dl><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €1,100 for a comparable new setup today</span><span lang="es">unos 1.100 € por un equipo nuevo equivalente hoy</span><span lang="ca">uns 1.100 € per un equip nou equivalent avui</span></dd></dl>
+    <div class="part"><h4><span lang="en">Onkyo TX-SR373 5.1 AV receiver</span><span lang="es">Receptor AV 5.1 Onkyo TX-SR373</span><span lang="ca">Receptor AV 5.1 Onkyo TX-SR373</span></h4><p><span lang="en">5.1 channels, 4 HDMI inputs with 4K pass-through, Bluetooth and USB. Comes with the remote.</span><span lang="es">5.1 canales, 4 entradas HDMI con paso de señal 4K, Bluetooth y USB. Incluye el mando.</span><span lang="ca">5.1 canals, 4 entrades HDMI amb pas de senyal 4K, Bluetooth i USB. Inclou el comandament.</span></p><dl><dt><span lang="en">Power</span><span lang="es">Potencia</span><span lang="ca">Potència</span></dt><dd><span lang="en">135 W per channel</span><span lang="es">135 W por canal</span><span lang="ca">135 W per canal</span></dd><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">May 2018</span><span lang="es">mayo de 2018</span><span lang="ca">maig de 2018</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">€350 at launch</span><span lang="es">350 € en su lanzamiento</span><span lang="ca">350 € quan va sortir</span></dd></dl></div><div class="part"><h4><span lang="en">Q Acoustics 3020 bookshelf speakers (pair)</span><span lang="es">Altavoces de estantería Q Acoustics 3020 (pareja)</span><span lang="ca">Altaveus de prestatgeria Q Acoustics 3020 (parella)</span></h4><p><span lang="en">Compact British speakers in graphite, famously good value: Wirecutter once picked them as the best bookshelf speakers for most people. Warm, full sound for a small or medium room.</span><span lang="es">Altavoces británicos compactos en color grafito, famosos por su relación calidad-precio: Wirecutter llegó a elegirlos como los mejores altavoces de estantería para la mayoría. Sonido cálido y lleno para una sala pequeña o mediana.</span><span lang="ca">Altaveus britànics compactes de color grafit, famosos per la relació qualitat-preu: Wirecutter els va triar com els millors altaveus de prestatgeria per a la majoria. So càlid i ple per a una sala petita o mitjana.</span></p><dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">May 2018</span><span lang="es">mayo de 2018</span><span lang="ca">maig de 2018</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €250 a pair; the current 3020c is €490</span><span lang="es">unos 250 € la pareja; el modelo actual 3020c cuesta 490 €</span><span lang="ca">uns 250 € la parella; el model actual 3020c costa 490 €</span></dd></dl></div><div class="part"><h4><span lang="en">Polk Audio HTS 10 subwoofer</span><span lang="es">Subwoofer Polk Audio HTS 10</span><span lang="ca">Subwoofer Polk Audio HTS 10</span></h4><p><span lang="en">10-inch powered subwoofer that adds real depth to films and music, with volume, crossover and phase controls on the back.</span><span lang="es">Subwoofer activo de 10 pulgadas que da profundidad de verdad a películas y música, con controles de volumen, corte y fase detrás.</span><span lang="ca">Subwoofer actiu de 10 polzades que dona profunditat de debò a pel·lícules i música, amb controls de volum, tall i fase al darrere.</span></p><dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">October 2024</span><span lang="es">octubre de 2024</span><span lang="ca">octubre de 2024</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">€449–499 today</span><span lang="es">449–499 € hoy</span><span lang="ca">449–499 € avui</span></dd></dl></div><div class="part"><h4><span lang="en">Cables and connectors</span><span lang="es">Cables y conectores</span><span lang="ca">Cables i connectors</span></h4><p><span lang="en">Plenty of good cable left over: AmazonBasics 16-gauge speaker cable (bought as a 30 m roll), AmazonBasics closed-screw banana plugs, and a 2.4 m AmazonBasics RCA subwoofer cable.</span><span lang="es">Mucho cable bueno de sobra: cable de altavoz AmazonBasics de calibre 16 (comprado en rollo de 30 m), clavijas banana AmazonBasics de tornillo cerrado y un cable RCA AmazonBasics de 2,4 m para el subwoofer.</span><span lang="ca">Molt de cable bo de sobres: cable d&#x27;altaveu AmazonBasics de calibre 16 (comprat en rotlle de 30 m), clavilles banana AmazonBasics de cargol tancat i un cable RCA AmazonBasics de 2,4 m per al subwoofer.</span></p><dl><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €28</span><span lang="es">unos 28 €</span><span lang="ca">uns 28 €</span></dd></dl></div>
   </article>
   </section>
   <section id="fitness">
-  <h2>Fitness</h2>
-  <div class="bundle"><strong>Home gym bundle: €360</strong><br>Includes everything below in this section: PowerBlocks (with the free floor mats), adjustable bench, dip belt, hip thrust belt, ab roller and suspension straps.</div>
+  <h2><span lang="en">Fitness</span><span lang="es">Fitness</span><span lang="ca">Fitness</span></h2>
+  <div class="bundle"><strong><span lang="en">Home gym bundle: €360</span><span lang="es">Pack de gimnasio en casa: 360 €</span><span lang="ca">Pack de gimnàs a casa: 360 €</span></strong><br><span lang="en">Includes everything below in this section: PowerBlocks (with the free floor mats), adjustable bench, dip belt, hip thrust belt, ab roller and suspension straps.</span><span lang="es">Incluye todo lo que hay debajo en esta sección: las PowerBlock (con las esterillas de regalo), el banco ajustable, el cinturón de lastre, el cinturón de hip thrust, la rueda abdominal y las cintas de suspensión.</span><span lang="ca">Inclou tot el que hi ha a sota en aquesta secció: les PowerBlock (amb les estores de regal), el banc ajustable, el cinturó de llast, el cinturó de hip thrust, la roda abdominal i les cintes de suspensió.</span></div>
   <article class="item" id="powerblock">
-    <div class="gallery"><a href="images/powerblock-01.jpg" target="_blank"><img src="images/powerblock-01.jpg" alt="Pair of PowerBlock Pro EXP dumbbells" width="1600" height="1200" loading="lazy"></a><a href="images/powerblock-02.jpg" target="_blank"><img src="images/powerblock-02.jpg" alt="PowerBlock Pro EXP close-up" width="1200" height="1600" loading="lazy"></a><a href="images/powerblock-03.jpg" target="_blank"><img src="images/powerblock-03.jpg" alt="Lifting a PowerBlock Pro EXP" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/powerblock-01.jpg" target="_blank"><img src="images/powerblock-01.jpg" alt="Pair of PowerBlock Pro EXP dumbbells" width="1600" height="1200" loading="lazy"></a><a href="images/powerblock-02.jpg" target="_blank"><img src="images/powerblock-02.jpg" alt="PowerBlock Pro EXP close-up" width="1200" height="1600" loading="lazy"></a><a href="images/powerblock-03.jpg" target="_blank"><img src="images/powerblock-03.jpg" alt="Lifting a PowerBlock Pro EXP" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>PowerBlock Pro EXP adjustable dumbbells (pair)</h3>
-      <div class="price">€300</div>
+      <h3><span lang="en">PowerBlock Pro EXP adjustable dumbbells (pair)</span><span lang="es">Mancuernas ajustables PowerBlock Pro EXP (pareja)</span><span lang="ca">Manuelles ajustables PowerBlock Pro EXP (parella)</span></h3>
+      <div class="price"><span lang="en">€300</span><span lang="es">300 €</span><span lang="ca">300 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>A whole rack of dumbbells in the space of a shoebox. Move the selector pin to change the weight in seconds. Steel and urethane, built for gyms. Includes the Stage 2 expansion kit. The three foam floor mats below come free with them.</p>
-    <dl><dt>Weight</dt><dd>1 to 32 kg per dumbbell (with the Stage 2 kit)</dd><dt>Bought</dt><dd>2021, expansion kit added later</dd><dt>New price</dt><dd>about €480–510 for a new 2–32 kg adjustable pair today</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">A whole rack of dumbbells in the space of a shoebox. Move the selector pin to change the weight in seconds. Steel and urethane, built for gyms. Includes the Stage 2 expansion kit. The three foam floor mats below come free with them.</span><span lang="es">Todo un estante de mancuernas en el espacio de una caja de zapatos. Mueve el pasador selector y cambias el peso en segundos. Acero y uretano, hechas para gimnasios. Incluye el kit de ampliación Stage 2. Las tres esterillas de suelo de más abajo van gratis con ellas.</span><span lang="ca">Tot un prestatge de manuelles en l&#x27;espai d&#x27;una capsa de sabates. Mou el passador selector i canvies el pes en segons. Acer i uretà, fetes per a gimnasos. Inclou el kit d&#x27;ampliació Stage 2. Les tres estores de terra de més avall van gratis amb elles.</span></p>
+    <dl><dt><span lang="en">Weight</span><span lang="es">Peso</span><span lang="ca">Pes</span></dt><dd><span lang="en">1 to 32 kg per dumbbell (with the Stage 2 kit)</span><span lang="es">de 1 a 32 kg por mancuerna (con el kit Stage 2)</span><span lang="ca">d&#x27;1 a 32 kg per manuella (amb el kit Stage 2)</span></dd><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">2021, expansion kit added later</span><span lang="es">2021; el kit de ampliación, más tarde</span><span lang="ca">2021; el kit d&#x27;ampliació, més tard</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €480–510 for a new 2–32 kg adjustable pair today</span><span lang="es">unos 480–510 € hoy por una pareja ajustable nueva de 2–32 kg</span><span lang="ca">uns 480–510 € avui per una parella ajustable nova de 2–32 kg</span></dd></dl>
     
   </article>
-  <article class="item review" id="bench">
+  <article class="item" id="bench">
     <div class="gallery"><a href="images/bench-01.jpg" target="_blank"><img src="images/bench-01.jpg" alt="FLYBIRD adjustable bench" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>FLYBIRD adjustable weight bench</h3>
-      <div class="price">€50</div>
+      <h3><span lang="en">FLYBIRD adjustable weight bench</span><span lang="es">Banco de pesas ajustable FLYBIRD</span><span lang="ca">Banc de peses ajustable FLYBIRD</span></h3>
+      <div class="price"><span lang="en">€50</span><span lang="es">50 €</span><span lang="ca">50 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Incline/decline bench that folds flat for storage. Perfect partner for the PowerBlocks.</p>
-    <dl><dt>Bought</dt><dd>July 2021</dd><dt>Paid</dt><dd>€111</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Incline/decline bench that folds flat for storage. Perfect partner for the PowerBlocks.</span><span lang="es">Banco inclinable y declinable que se pliega para guardarlo. El compañero perfecto de las PowerBlock.</span><span lang="ca">Banc inclinable i declinable que es plega per desar-lo. El company perfecte de les PowerBlock.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">July 2021</span><span lang="es">julio de 2021</span><span lang="ca">juliol de 2021</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€111</span><span lang="es">111 €</span><span lang="ca">111 €</span></dd></dl>
     
   </article>
   <article class="item" id="dipbelt">
-    <div class="gallery"><a href="images/dipbelt-01.jpg" target="_blank"><img src="images/dipbelt-01.jpg" alt="EVO Fitness dip belt with chain" width="1200" height="1600" loading="lazy"></a><a href="images/dipbelt-02.jpg" target="_blank"><img src="images/dipbelt-02.jpg" alt="Dip belt, padded side" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/dipbelt-01.jpg" target="_blank"><img src="images/dipbelt-01.jpg" alt="EVO Fitness dip belt with chain" width="1200" height="1600" loading="lazy"></a><a href="images/dipbelt-02.jpg" target="_blank"><img src="images/dipbelt-02.jpg" alt="Dip belt, padded side" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>EVO Fitness dip belt with chain</h3>
-      <div class="price">€12</div>
+      <h3><span lang="en">EVO Fitness dip belt with chain</span><span lang="es">Cinturón de lastre EVO Fitness con cadena</span><span lang="ca">Cinturó de llast EVO Fitness amb cadena</span></h3>
+      <div class="price"><span lang="en">€12</span><span lang="es">12 €</span><span lang="ca">12 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Padded 6-inch belt with a 36-inch steel chain for weighted dips and pull-ups. Works great with the PowerBlocks.</p>
-    <dl><dt>Bought</dt><dd>July 2026</dd><dt>Paid</dt><dd>€19</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Padded 6-inch belt with a 36-inch steel chain for weighted dips and pull-ups. Works great with the PowerBlocks.</span><span lang="es">Cinturón acolchado de 15 cm con cadena de acero de 90 cm para fondos y dominadas con lastre. Va genial con las PowerBlock.</span><span lang="ca">Cinturó encoixinat de 15 cm amb cadena d&#x27;acer de 90 cm per a fons i dominades amb llast. Va de meravella amb les PowerBlock.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">July 2026</span><span lang="es">julio de 2026</span><span lang="ca">juliol de 2026</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€19</span><span lang="es">19 €</span><span lang="ca">19 €</span></dd></dl>
     
   </article>
   <article class="item" id="hipbelt">
     <div class="gallery"><a href="images/hipbelt-01.jpg" target="_blank"><img src="images/hipbelt-01.jpg" alt="Flintronic hip thrust belt" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Flintronic hip thrust belt</h3>
-      <div class="price">€6</div>
+      <h3><span lang="en">Flintronic hip thrust belt</span><span lang="es">Cinturón de hip thrust Flintronic</span><span lang="ca">Cinturó de hip thrust Flintronic</span></h3>
+      <div class="price"><span lang="en">€6</span><span lang="es">6 €</span><span lang="ca">6 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Padded belt that holds a dumbbell or kettlebell across your hips for hip thrusts and glute bridges, so you don&#x27;t need a barbell.</p>
-    <dl><dt>Bought</dt><dd>July 2026</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Padded belt that holds a dumbbell or kettlebell across your hips for hip thrusts and glute bridges, so you don&#x27;t need a barbell.</span><span lang="es">Cinturón acolchado que sujeta una mancuerna o pesa rusa sobre la cadera para hacer hip thrust y puentes de glúteo sin necesidad de barra.</span><span lang="ca">Cinturó encoixinat que subjecta una manuella o una pesa russa sobre el maluc per fer hip thrust i ponts de glutis sense necessitat de barra.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">July 2026</span><span lang="es">julio de 2026</span><span lang="ca">juliol de 2026</span></dd></dl>
     
   </article>
   <article class="item" id="abroller">
-    <div class="gallery"><a href="images/abroller-01.jpg" target="_blank"><img src="images/abroller-01.jpg" alt="Double-wheel ab roller" width="1200" height="1600" loading="lazy"></a><a href="images/abroller-02.jpg" target="_blank"><img src="images/abroller-02.jpg" alt="Ab roller, side" width="1200" height="1600" loading="lazy"></a><a href="images/abroller-03.jpg" target="_blank"><img src="images/abroller-03.jpg" alt="Ab roller handle" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/abroller-01.jpg" target="_blank"><img src="images/abroller-01.jpg" alt="Double-wheel ab roller" width="1200" height="1600" loading="lazy"></a><a href="images/abroller-02.jpg" target="_blank"><img src="images/abroller-02.jpg" alt="Ab roller, side" width="1200" height="1600" loading="lazy"></a><a href="images/abroller-03.jpg" target="_blank"><img src="images/abroller-03.jpg" alt="Ab roller handle" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Ab roller (double wheel)</h3>
-      <div class="price">€8</div>
+      <h3><span lang="en">Ab roller (double wheel)</span><span lang="es">Rueda abdominal (doble)</span><span lang="ca">Roda abdominal (doble)</span></h3>
+      <div class="price"><span lang="en">€8</span><span lang="es">8 €</span><span lang="ca">8 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Wide double wheel for stability, foam grips.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Wide double wheel for stability, foam grips.</span><span lang="es">Doble rueda ancha para más estabilidad, empuñaduras de espuma.</span><span lang="ca">Doble roda ampla per a més estabilitat, empunyadures d&#x27;escuma.</span></p>
     
     
   </article>
   <article class="item" id="suspension">
     <div class="gallery"><a href="images/suspension-01.jpg" target="_blank"><img src="images/suspension-01.jpg" alt="Suspension training straps hanging from a door anchor" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Suspension trainer straps with door anchor</h3>
-      <div class="price">€15</div>
+      <h3><span lang="en">Suspension trainer straps with door anchor</span><span lang="es">Cintas de entrenamiento en suspensión con anclaje de puerta</span><span lang="ca">Cintes d&#x27;entrenament en suspensió amb ancoratge de porta</span></h3>
+      <div class="price"><span lang="en">€15</span><span lang="es">15 €</span><span lang="ca">15 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>TRX-style straps that turn any door into a full-body gym: rows, push-ups, lunges and more.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">TRX-style straps that turn any door into a full-body gym: rows, push-ups, lunges and more.</span><span lang="es">Cintas tipo TRX que convierten cualquier puerta en un gimnasio de cuerpo completo: remos, flexiones, zancadas y mucho más.</span><span lang="ca">Cintes tipus TRX que converteixen qualsevol porta en un gimnàs de cos sencer: rems, flexions, gambades i molt més.</span></p>
     
     
   </article>
   <article class="item" id="mats">
     <div class="gallery"><a href="images/mats-01.jpg" target="_blank"><img src="images/mats-01.jpg" alt="JOWY interlocking tatami mats, stacked" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>JOWY 2.5 cm tatami puzzle mats (3)</h3>
-      <div class="price small">Free with the PowerBlocks</div>
+      <h3><span lang="en">JOWY 2.5 cm tatami puzzle mats (3)</span><span lang="es">Esterillas puzle tipo tatami JOWY de 2,5 cm (3)</span><span lang="ca">Estores puzle tipus tatami JOWY de 2,5 cm (3)</span></h3>
+      <div class="price small"><span lang="en">Free with the PowerBlocks</span><span lang="es">Gratis con las PowerBlock</span><span lang="ca">Gratis amb les PowerBlock</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Three thick interlocking foam mats: a proper floor for home workouts and stretching, and they protect the floor under weights. Free to whoever buys the PowerBlock dumbbells.</p>
-    <dl><dt>Thickness</dt><dd>2.5 cm</dd><dt>Condition</dt><dd>A bit of the surface covering is chipping off, but they work great</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Three thick interlocking foam mats: a proper floor for home workouts and stretching, and they protect the floor under weights. Free to whoever buys the PowerBlock dumbbells.</span><span lang="es">Tres esterillas gruesas de espuma encajables: un buen suelo para entrenar y estirar en casa, y protegen el suelo bajo las pesas. Gratis para quien compre las mancuernas PowerBlock.</span><span lang="ca">Tres estores gruixudes d&#x27;escuma encaixables: un bon terra per entrenar i estirar a casa, i protegeixen el terra sota les peses. Gratis per a qui compri les manuelles PowerBlock.</span></p>
+    <dl><dt><span lang="en">Thickness</span><span lang="es">Grosor</span><span lang="ca">Gruix</span></dt><dd><span lang="en">2.5 cm</span><span lang="es">2,5 cm</span><span lang="ca">2,5 cm</span></dd><dt><span lang="en">Condition</span><span lang="es">Estado</span><span lang="ca">Estat</span></dt><dd><span lang="en">A bit of the surface covering is chipping off, but they work great</span><span lang="es">Se está desprendiendo un poco el recubrimiento, pero funcionan genial</span><span lang="ca">Se&#x27;n desprèn una mica el recobriment, però funcionen de meravella</span></dd></dl>
+    
+  </article>
+  </section>
+  <section id="sound">
+  <h2><span lang="en">Electronics</span><span lang="es">Electrónica</span><span lang="ca">Electrònica</span></h2>
+  <article class="item" id="keychron">
+    <div class="gwrap"><div class="gallery"><a href="images/keychron-01.jpg" target="_blank"><img src="images/keychron-01.jpg" alt="Keychron V3 Max box, front" width="1200" height="1600" loading="lazy"></a><a href="images/keychron-02.jpg" target="_blank"><img src="images/keychron-02.jpg" alt="Keychron V3 Max box" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
+    <div class="top">
+      <h3><span lang="en">Keychron V3 Max wireless mechanical keyboard</span><span lang="es">Teclado mecánico inalámbrico Keychron V3 Max</span><span lang="ca">Teclat mecànic sense fil Keychron V3 Max</span></h3>
+      <div class="price"><span lang="en">€81</span><span lang="es">81 €</span><span lang="ca">81 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Tenkeyless (87-key) mechanical keyboard that works over Bluetooth, 2.4 GHz wireless or cable, with Mac and Windows. Gateron Brown switches (tactile, not clicky), hot-swappable, RGB backlight, volume knob. Barely used, in its original box.</span><span lang="es">Teclado mecánico sin teclado numérico (87 teclas) que funciona por Bluetooth, inalámbrico de 2,4 GHz o cable, con Mac y Windows. Interruptores Gateron Brown (táctiles, no ruidosos), intercambiables en caliente, retroiluminación RGB y rueda de volumen. Casi sin usar, en su caja original.</span><span lang="ca">Teclat mecànic sense teclat numèric (87 tecles) que funciona per Bluetooth, sense fil de 2,4 GHz o cable, amb Mac i Windows. Interruptors Gateron Brown (tàctils, no sorollosos), intercanviables en calent, retroil·luminació RGB i roda de volum. Gairebé sense fer servir, a la capsa original.</span></p>
+    <dl><dt><span lang="en">Layout</span><span lang="es">Distribución</span><span lang="ca">Distribució</span></dt><dd><span lang="en">US ANSI (bought in the US)</span><span lang="es">ANSI estadounidense (comprado en EE. UU.)</span><span lang="ca">ANSI dels EUA (comprat als EUA)</span></dd><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">July 2025</span><span lang="es">julio de 2025</span><span lang="ca">juliol de 2025</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €100–135</span><span lang="es">unos 100–135 €</span><span lang="ca">uns 100–135 €</span></dd></dl>
+    
+  </article>
+  <article class="item" id="monitor">
+    <div class="gwrap"><div class="gallery"><a href="images/monitor-01.jpg" target="_blank"><img src="images/monitor-01.jpg" alt="ViewSonic 24-inch monitor, screen on" width="1600" height="1200" loading="lazy"></a><a href="images/monitor-02.jpg" target="_blank"><img src="images/monitor-02.jpg" alt="Monitor on its articulating wall arm" width="1600" height="1200" loading="lazy"></a><a href="images/monitor-03.jpg" target="_blank"><img src="images/monitor-03.jpg" alt="Back of the monitor: ports and VESA wall mount" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
+    <div class="top">
+      <h3><span lang="en">ViewSonic VX2485-MHU 24&quot; monitor + desk stand + wall arm</span><span lang="es">Monitor ViewSonic VX2485-MHU de 24&quot; + pie de escritorio + brazo de pared</span><span lang="ca">Monitor ViewSonic VX2485-MHU de 24&quot; + peu d&#x27;escriptori + braç de paret</span></h3>
+      <div class="price"><span lang="en">€85</span><span lang="es">85 €</span><span lang="ca">85 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">24-inch Full HD IPS monitor with HDMI and USB-C (charges your laptop and carries video over one cable), plus built-in speakers. Comes with its original desk stand and the Perlegear wall arm it&#x27;s mounted on, so it can sit on a desk or go on the wall, horizontal or vertical.</span><span lang="es">Monitor IPS Full HD de 24 pulgadas con HDMI y USB-C (carga el portátil y lleva la imagen por un solo cable) y altavoces integrados. Incluye su pie de escritorio original y el brazo de pared Perlegear donde está montado: puede ir sobre la mesa o en la pared, en horizontal o en vertical.</span><span lang="ca">Monitor IPS Full HD de 24 polzades amb HDMI i USB-C (carrega el portàtil i porta la imatge per un sol cable) i altaveus integrats. Inclou el peu d&#x27;escriptori original i el braç de paret Perlegear on està muntat: pot anar sobre la taula o a la paret, en horitzontal o en vertical.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">August 2021</span><span lang="es">agosto de 2021</span><span lang="ca">agost de 2021</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€191 for the monitor</span><span lang="es">191 € el monitor</span><span lang="ca">191 € el monitor</span></dd></dl>
+    
+  </article>
+  <article class="item" id="printer">
+    <div class="gallery"><a href="images/printer-01.jpg" target="_blank"><img src="images/printer-01.jpg" alt="Brother HL-L2350DW with spare toner and paper" width="1200" height="1600" loading="lazy"></a></div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
+    <div class="top">
+      <h3><span lang="en">Brother HL-L2350DW laser printer + spare toner</span><span lang="es">Impresora láser Brother HL-L2350DW + tóner de recambio</span><span lang="ca">Impressora làser Brother HL-L2350DW + tòner de recanvi</span></h3>
+      <div class="price"><span lang="en">€60</span><span lang="es">60 €</span><span lang="ca">60 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Fast, reliable black-and-white laser printer with Wi-Fi and automatic double-sided printing. Comes with a spare toner cartridge and the paper you see in the photo.</span><span lang="es">Impresora láser en blanco y negro, rápida y fiable, con wifi e impresión automática a doble cara. Incluye un cartucho de tóner de recambio y el papel de la foto.</span><span lang="ca">Impressora làser en blanc i negre, ràpida i fiable, amb wifi i impressió automàtica a doble cara. Inclou un cartutx de tòner de recanvi i el paper de la foto.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">December 2022, Brother official store</span><span lang="es">diciembre de 2022, tienda oficial de Brother</span><span lang="ca">desembre de 2022, botiga oficial de Brother</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€131</span><span lang="es">131 €</span><span lang="ca">131 €</span></dd></dl>
+    
+  </article>
+  <article class="item" id="router">
+    <div class="gwrap"><div class="gallery"><a href="images/router-01.jpg" target="_blank"><img src="images/router-01.jpg" alt="TP-Link Archer C7 router, front" width="1200" height="1600" loading="lazy"></a><a href="images/router-02.jpg" target="_blank"><img src="images/router-02.jpg" alt="TP-Link Archer C7 with antennas" width="1200" height="1600" loading="lazy"></a><a href="images/router-03.jpg" target="_blank"><img src="images/router-03.jpg" alt="TP-Link Archer C7 label underneath" width="1600" height="1200" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
+    <div class="top">
+      <h3><span lang="en">TP-Link Archer C7 AC1750 Wi-Fi router</span><span lang="es">Router wifi TP-Link Archer C7 AC1750</span><span lang="ca">Router wifi TP-Link Archer C7 AC1750</span></h3>
+      <div class="price"><span lang="en">€15</span><span lang="es">15 €</span><span lang="ca">15 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Dual-band gigabit router with three antennas. Handy as a second access point or to replace a weak ISP router. Comes with its power adapter.</span><span lang="es">Router gigabit de doble banda con tres antenas. Útil como segundo punto de acceso o para sustituir el router flojo de tu operadora. Incluye su adaptador de corriente.</span><span lang="ca">Router gigabit de doble banda amb tres antenes. Útil com a segon punt d&#x27;accés o per substituir el router fluix de l&#x27;operadora. Inclou l&#x27;adaptador de corrent.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">April 2017</span><span lang="es">abril de 2017</span><span lang="ca">abril de 2017</span></dd></dl>
+    
+  </article>
+  <article class="item" id="havit">
+    <div class="gwrap"><div class="gallery"><a href="images/havit-01.jpg" target="_blank"><img src="images/havit-01.jpg" alt="Havit Bluetooth speaker with orange handle" width="1200" height="1600" loading="lazy"></a><a href="images/havit-02.jpg" target="_blank"><img src="images/havit-02.jpg" alt="Havit speaker ports under the cover" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
+    <div class="top">
+      <h3><span lang="en">Havit rugged Bluetooth speaker</span><span lang="es">Altavoz Bluetooth resistente Havit</span><span lang="ca">Altaveu Bluetooth resistent Havit</span></h3>
+      <div class="price"><span lang="en">€19</span><span lang="es">19 €</span><span lang="ca">19 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Chunky portable speaker with a rope handle for the beach or the terrace. Charging port and inputs sit under a protective flap.</span><span lang="es">Altavoz portátil robusto con asa de cuerda, para la playa o la terraza. El puerto de carga y las entradas quedan bajo una tapa protectora.</span><span lang="ca">Altaveu portàtil robust amb nansa de corda, per a la platja o la terrassa. El port de càrrega i les entrades queden sota una tapa protectora.</span></p>
+    
+    
+  </article>
+  <article class="item" id="speaker2">
+    <div class="gallery"><a href="images/speaker2-01.jpg" target="_blank"><img src="images/speaker2-01.jpg" alt="Silver Bluetooth speaker" width="1600" height="1200" loading="lazy"></a></div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
+    <div class="top">
+      <h3><span lang="en">Silver Bluetooth speaker</span><span lang="es">Altavoz Bluetooth plateado</span><span lang="ca">Altaveu Bluetooth platejat</span></h3>
+      <div class="price"><span lang="en">€15</span><span lang="es">15 €</span><span lang="ca">15 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Compact table-top Bluetooth speaker in brushed silver.</span><span lang="es">Altavoz Bluetooth compacto de sobremesa en plateado cepillado.</span><span lang="ca">Altaveu Bluetooth compacte de sobretaula en platejat raspallat.</span></p>
+    
+    
+  </article>
+  <article class="item" id="shaver">
+    <div class="gallery"><a href="images/shaver-01.jpg" target="_blank"><img src="images/shaver-01.jpg" alt="Remington rotary head shaver" width="1600" height="1200" loading="lazy"></a></div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
+    <div class="top">
+      <h3><span lang="en">Remington head shaver</span><span lang="es">Afeitadora de cabeza Remington</span><span lang="ca">Afaitadora de cap Remington</span></h3>
+      <div class="price"><span lang="en">€15</span><span lang="es">15 €</span><span lang="ca">15 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Rotary shaver for a smooth shaved head. Barely used. Comes with its carrying case and cleaning brushes.</span><span lang="es">Afeitadora rotativa para dejar la cabeza bien rapada. Casi sin usar. Incluye su estuche de transporte y los cepillos de limpieza.</span><span lang="ca">Afaitadora rotativa per deixar el cap ben rapat. Gairebé sense fer servir. Inclou l&#x27;estoig de transport i els raspalls de neteja.</span></p>
+    
+    
+  </article>
+  <article class="item" id="boompole">
+    <div class="gallery"><a href="images/boompole-01.jpg" target="_blank"><img src="images/boompole-01.jpg" alt="Telescopic boom mic pole with mic holder" width="1600" height="1200" loading="lazy"></a></div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
+    <div class="top">
+      <h3><span lang="en">Professional boom mic pole</span><span lang="es">Pértiga profesional para micrófono</span><span lang="ca">Perxa professional per a micròfon</span></h3>
+      <div class="price"><span lang="en">€45</span><span lang="es">45 €</span><span lang="ca">45 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Professional-grade telescopic boom pole for recording sound on film shoots, interviews and podcasts, with a mic holder on the end.</span><span lang="es">Pértiga telescópica de calidad profesional para grabar sonido en rodajes, entrevistas y pódcasts, con soporte de micrófono en la punta.</span><span lang="ca">Perxa telescòpica de qualitat professional per enregistrar so en rodatges, entrevistes i pòdcasts, amb suport de micròfon a la punta.</span></p>
+    
+    
+  </article>
+  <article class="item" id="tripod">
+    <div class="gwrap"><div class="gallery"><a href="images/tripod-01.jpg" target="_blank"><img src="images/tripod-01.jpg" alt="Tripod head and legs" width="1200" height="1600" loading="lazy"></a><a href="images/tripod-02.jpg" target="_blank"><img src="images/tripod-02.jpg" alt="Tripod in its carry bag" width="1600" height="1200" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
+    <div class="top">
+      <h3><span lang="en">Camera tripod with carry bag</span><span lang="es">Trípode de cámara con funda</span><span lang="ca">Trípode de càmera amb funda</span></h3>
+      <div class="price"><span lang="en">€15</span><span lang="es">15 €</span><span lang="ca">15 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Full-size tripod with a pan-and-tilt head, in a padded shoulder bag.</span><span lang="es">Trípode de tamaño completo con rótula panorámica y basculante, en una funda acolchada con bandolera.</span><span lang="ca">Trípode de mida completa amb ròtula panoràmica i basculant, en una funda encoixinada amb bandolera.</span></p>
+    
+    
+  </article>
+  <article class="item" id="ipod">
+    <div class="gallery"><a href="images/ipod-01.jpg" target="_blank"><img src="images/ipod-01.jpg" alt="Original iPod with its case partly open, plus cables" width="1600" height="1200" loading="lazy"></a></div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
+    <div class="top">
+      <h3><span lang="en">Original Apple iPod (first generation), for repair</span><span lang="es">iPod original de Apple (primera generación), para reparar</span><span lang="ca">iPod original d&#x27;Apple (primera generació), per reparar</span></h3>
+      <div class="price"><span lang="en">€25</span><span lang="es">25 €</span><span lang="ca">25 €</span></div>
+    </div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">The first iPod: the little gadget that changed the music world. It doesn&#x27;t charge properly over FireWire. I bought a tool to open it up (included) but didn&#x27;t find an obvious fault and abandoned the project. A fun one for whoever can bring it back to life. Comes with the cables in the bag.</span><span lang="es">El primer iPod: el pequeño aparato que cambió el mundo de la música. No carga bien por FireWire. Compré una herramienta para abrirlo (incluida), pero no encontré ningún fallo evidente y dejé el proyecto. Un reto divertido para quien sepa devolverle la vida. Incluye los cables de la bolsa.</span><span lang="ca">El primer iPod: el petit aparell que va canviar el món de la música. No carrega bé per FireWire. Vaig comprar una eina per obrir-lo (inclosa), però no hi vaig trobar cap avaria evident i vaig deixar el projecte. Un repte divertit per a qui sàpiga tornar-li la vida. Inclou els cables de la bossa.</span></p>
+    <dl><dt><span lang="en">Condition</span><span lang="es">Estado</span><span lang="ca">Estat</span></dt><dd><span lang="en">Not working as is; sold as seen</span><span lang="es">No funciona tal cual; se vende tal como está</span><span lang="ca">No funciona tal com està; es ven així</span></dd></dl>
     
   </article>
   </section>
   <section id="kitchen">
-  <h2>Kitchen &amp; coffee</h2>
+  <h2><span lang="en">Kitchen &amp; coffee</span><span lang="es">Cocina y café</span><span lang="ca">Cuina i cafè</span></h2>
   <article class="item" id="sousvide">
     <div class="gallery"><a href="images/sousvide-01.jpg" target="_blank"><img src="images/sousvide-01.jpg" alt="Anova Precision Cooker, sous vide container and Anova vacuum sealer box" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Anova sous vide set: cooker, vacuum sealer, container and bags</h3>
-      <div class="price">€197</div>
+      <h3><span lang="en">Anova sous vide set: cooker, vacuum sealer, container and bags</span><span lang="es">Kit de sous vide Anova: roner, envasadora al vacío, recipiente y bolsas</span><span lang="ca">Kit de sous vide Anova: roner, envasadora al buit, recipient i bosses</span></h3>
+      <div class="price"><span lang="en">€197</span><span lang="es">197 €</span><span lang="ca">197 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Everything you need for restaurant-level steak, salmon and eggs at home, sold as a set only. All in very good shape and barely used; the vacuum sealer is like new.</p>
-    <dl><dt>New price</dt><dd>about €435–500 for everything</dd></dl>
-    <div class="part"><h4>Anova Precision Cooker</h4><p>Clips onto any pot and holds the water at an exact temperature. EU plug.</p><dl><dt>Bought</dt><dd>2014</dd><dt>New price</dt><dd>€235–259 for the current model</dd></dl></div><div class="part"><h4>Anova Precision Vacuum Sealer Pro</h4><p>Anova&#x27;s bigger sealer, with one-handed operation and a double seal for juicy foods. Like new.</p><dl><dt>New price</dt><dd>€179 list, often about €130 on sale</dd></dl></div><div class="part"><h4>11-litre sous vide container</h4><p>Insulated clear tub with a hinged lid cut to fit the cooker and a built-in rack.</p><dl><dt>Bought</dt><dd>October 2024</dd><dt>New price</dt><dd>€46</dd></dl></div><div class="part"><h4>Vacuum sealer rolls</h4><p>Several rolls of BPA-free sous vide bags in two widths (20 and 28 cm).</p><dl><dt>New price</dt><dd>about €20</dd></dl></div>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Everything you need for restaurant-level steak, salmon and eggs at home, sold as a set only. All in very good shape and barely used; the vacuum sealer is like new.</span><span lang="es">Todo lo que necesitas para hacer en casa un filete, un salmón o unos huevos de restaurante. Solo se vende como conjunto. Todo en muy buen estado y casi sin usar; la envasadora está como nueva.</span><span lang="ca">Tot el que necessites per fer a casa un filet, un salmó o uns ous de restaurant. Només es ven com a conjunt. Tot en molt bon estat i gairebé sense fer servir; l&#x27;envasadora està com nova.</span></p>
+    <dl><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €435–500 for everything</span><span lang="es">unos 435–500 € en total</span><span lang="ca">uns 435–500 € en total</span></dd></dl>
+    <div class="part"><h4><span lang="en">Anova Precision Cooker</span><span lang="es">Roner Anova Precision Cooker</span><span lang="ca">Roner Anova Precision Cooker</span></h4><p><span lang="en">Clips onto any pot and holds the water at an exact temperature. EU plug.</span><span lang="es">Se engancha a cualquier olla y mantiene el agua a una temperatura exacta. Enchufe europeo.</span><span lang="ca">S&#x27;enganxa a qualsevol olla i manté l&#x27;aigua a una temperatura exacta. Endoll europeu.</span></p><dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">2014</span><span lang="es">2014</span><span lang="ca">2014</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">€235–259 for the current model</span><span lang="es">235–259 € el modelo actual</span><span lang="ca">235–259 € el model actual</span></dd></dl></div><div class="part"><h4><span lang="en">Anova Precision Vacuum Sealer Pro</span><span lang="es">Envasadora al vacío Anova Precision Vacuum Sealer Pro</span><span lang="ca">Envasadora al buit Anova Precision Vacuum Sealer Pro</span></h4><p><span lang="en">Anova&#x27;s bigger sealer, with one-handed operation and a double seal for juicy foods. Like new.</span><span lang="es">La envasadora grande de Anova, se maneja con una mano y hace doble sellado para alimentos jugosos. Como nueva.</span><span lang="ca">L&#x27;envasadora gran d&#x27;Anova, es fa servir amb una mà i fa doble segellat per a aliments sucosos. Com nova.</span></p><dl><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">€179 list, often about €130 on sale</span><span lang="es">179 € de tarifa, a menudo unos 130 € en oferta</span><span lang="ca">179 € de tarifa, sovint uns 130 € en oferta</span></dd></dl></div><div class="part"><h4><span lang="en">11-litre sous vide container</span><span lang="es">Recipiente de sous vide de 11 litros</span><span lang="ca">Recipient de sous vide d&#x27;11 litres</span></h4><p><span lang="en">Insulated clear tub with a hinged lid cut to fit the cooker and a built-in rack.</span><span lang="es">Recipiente transparente aislado, con tapa abatible recortada a medida del roner y rejilla integrada.</span><span lang="ca">Recipient transparent aïllat, amb tapa abatible retallada a mida del roner i reixeta integrada.</span></p><dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">October 2024</span><span lang="es">octubre de 2024</span><span lang="ca">octubre de 2024</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">€46</span><span lang="es">46 €</span><span lang="ca">46 €</span></dd></dl></div><div class="part"><h4><span lang="en">Vacuum sealer rolls</span><span lang="es">Rollos de bolsas de vacío</span><span lang="ca">Rotlles de bosses de buit</span></h4><p><span lang="en">Several rolls of BPA-free sous vide bags in two widths (20 and 28 cm).</span><span lang="es">Varios rollos de bolsas para sous vide sin BPA en dos anchos (20 y 28 cm).</span><span lang="ca">Diversos rotlles de bosses per a sous vide sense BPA en dues amplades (20 i 28 cm).</span></p><dl><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €20</span><span lang="es">unos 20 €</span><span lang="ca">uns 20 €</span></dd></dl></div>
   </article>
   <article class="item" id="worksharp">
-    <div class="gallery"><a href="images/worksharp-01.jpg" target="_blank"><img src="images/worksharp-01.jpg" alt="Work Sharp E2 knife sharpener" width="1200" height="1600" loading="lazy"></a><a href="images/worksharp-02.jpg" target="_blank"><img src="images/worksharp-02.jpg" alt="Work Sharp E2 with power adapter" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/worksharp-01.jpg" target="_blank"><img src="images/worksharp-01.jpg" alt="Work Sharp E2 knife sharpener" width="1200" height="1600" loading="lazy"></a><a href="images/worksharp-02.jpg" target="_blank"><img src="images/worksharp-02.jpg" alt="Work Sharp E2 with power adapter" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Work Sharp E2 electric knife sharpener</h3>
-      <div class="price">€47</div>
+      <h3><span lang="en">Work Sharp E2 electric knife sharpener</span><span lang="es">Afilador eléctrico de cuchillos Work Sharp E2</span><span lang="ca">Esmolador elèctric de ganivets Work Sharp E2</span></h3>
+      <div class="price"><span lang="en">€60</span><span lang="es">60 €</span><span lang="ca">60 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>The easiest way to keep kitchen knives properly sharp: switch it on and pull the knife through the guides. Handles serrated knives and scissors too. Replaceable abrasive discs.</p>
-    <dl><dt>Bought</dt><dd>November 2024</dd><dt>Paid</dt><dd>€87</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">The easiest way to keep kitchen knives properly sharp: switch it on and pull the knife through the guides. Handles serrated knives and scissors too. Replaceable abrasive discs.</span><span lang="es">La forma más fácil de tener los cuchillos de cocina bien afilados: lo enciendes y pasas el cuchillo por las guías. También afila cuchillos de sierra y tijeras. Discos abrasivos recambiables.</span><span lang="ca">La manera més fàcil de tenir els ganivets de cuina ben esmolats: l&#x27;engegues i passes el ganivet per les guies. També esmola ganivets de serra i tisores. Discos abrasius recanviables.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">November 2024</span><span lang="es">noviembre de 2024</span><span lang="ca">novembre de 2024</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€87</span><span lang="es">87 €</span><span lang="ca">87 €</span></dd></dl>
     
   </article>
-  <article class="item review" id="eureka">
+  <article class="item" id="eureka">
     <div class="gallery"><a href="images/eureka-01.jpg" target="_blank"><img src="images/eureka-01.jpg" alt="Eureka Mignon Zero grinder with dosing cup and manual" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Eureka Mignon Zero espresso grinder (black)</h3>
-      <div class="price">€237</div>
+      <h3><span lang="en">Eureka Mignon Zero espresso grinder (black)</span><span lang="es">Molinillo de espresso Eureka Mignon Zero (negro)</span><span lang="ca">Molinet d&#x27;espresso Eureka Mignon Zero (negre)</span></h3>
+      <div class="price"><span lang="en">€237</span><span lang="es">237 €</span><span lang="ca">237 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Single-dose, zero-retention espresso grinder from the Italian maker Eureka: weigh your beans, grind, and almost nothing stays behind. Stepless adjustment, 65 mm flat burrs, quiet motor. Comes with its dosing cup and the manual.</p>
-    <dl><dt>Bought</dt><dd>September 2024</dd><dt>Paid</dt><dd>€341</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Single-dose, zero-retention espresso grinder from the Italian maker Eureka: weigh your beans, grind, and almost nothing stays behind. Stepless adjustment, 65 mm flat burrs, quiet motor. Comes with its dosing cup and the manual.</span><span lang="es">Molinillo de espresso monodosis y sin retención del fabricante italiano Eureka: pesas el café, lo mueles y casi no queda nada dentro. Ajuste micrométrico continuo, muelas planas de 65 mm y motor silencioso. Incluye su vaso dosificador y el manual.</span><span lang="ca">Molinet d&#x27;espresso monodosi i sense retenció del fabricant italià Eureka: peses el cafè, el mols i gairebé no hi queda res a dins. Ajust micromètric continu, moles planes de 65 mm i motor silenciós. Inclou el got dosificador i el manual.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">September 2024</span><span lang="es">septiembre de 2024</span><span lang="ca">setembre de 2024</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€341</span><span lang="es">341 €</span><span lang="ca">341 €</span></dd></dl>
     
   </article>
-  <article class="item review" id="nanopresso">
+  <article class="item" id="nanopresso">
     <div class="gallery"><a href="images/nanopresso-01.jpg" target="_blank"><img src="images/nanopresso-01.jpg" alt="Yellow Wacaco Nanopresso" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Wacaco Nanopresso portable espresso maker (yellow)</h3>
-      <div class="price">€37</div>
+      <h3><span lang="en">Wacaco Nanopresso portable espresso maker (yellow)</span><span lang="es">Cafetera de espresso portátil Wacaco Nanopresso (amarilla)</span><span lang="ca">Cafetera d&#x27;espresso portàtil Wacaco Nanopresso (groga)</span></h3>
+      <div class="price"><span lang="en">€37</span><span lang="es">37 €</span><span lang="ca">37 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Hand-pumped espresso maker that makes real crema anywhere: camping, travel, the office. Just add hot water and ground coffee.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Hand-pumped espresso maker that makes real crema anywhere: camping, travel, the office. Just add hot water and ground coffee.</span><span lang="es">Cafetera de espresso manual por bombeo que saca crema de verdad en cualquier sitio: de acampada, de viaje o en la oficina. Solo añade agua caliente y café molido.</span><span lang="ca">Cafetera d&#x27;espresso manual per bombament que treu crema de debò a qualsevol lloc: de càmping, de viatge o a l&#x27;oficina. Només cal afegir-hi aigua calenta i cafè mòlt.</span></p>
     
     
   </article>
   <article class="item" id="kettle">
     <div class="gallery"><a href="images/kettle-01.jpg" target="_blank"><img src="images/kettle-01.jpg" alt="Stainless steel gooseneck kettle with thermometer" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Gooseneck pour-over kettle with thermometer (1.2 L)</h3>
-      <div class="price">€14</div>
+      <h3><span lang="en">Gooseneck pour-over kettle with thermometer (1.2 L)</span><span lang="es">Hervidor de cuello de cisne con termómetro (1,2 L)</span><span lang="ca">Bullidor de coll de cigne amb termòmetre (1,2 L)</span></h3>
+      <div class="price"><span lang="en">€14</span><span lang="es">14 €</span><span lang="ca">14 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Stovetop stainless kettle with a fine spout for pour-over coffee and a built-in thermometer in the lid.</p>
-    <dl><dt>Bought</dt><dd>January 2025</dd><dt>Paid</dt><dd>€23</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Stovetop stainless kettle with a fine spout for pour-over coffee and a built-in thermometer in the lid.</span><span lang="es">Hervidor de acero inoxidable para fogón, con caño fino para café de filtro y termómetro integrado en la tapa.</span><span lang="ca">Bullidor d&#x27;acer inoxidable per al foc, amb broc fi per a cafè de filtre i termòmetre integrat a la tapa.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">January 2025</span><span lang="es">enero de 2025</span><span lang="ca">gener de 2025</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€23</span><span lang="es">23 €</span><span lang="ca">23 €</span></dd></dl>
     
   </article>
   <article class="item" id="oxo">
     <div class="gallery"><a href="images/oxo-01.jpg" target="_blank"><img src="images/oxo-01.jpg" alt="OXO Brew cold brew coffee maker in box" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>OXO Good Grips cold brew coffee maker (boxed)</h3>
-      <div class="price">€35</div>
+      <h3><span lang="en">OXO Good Grips cold brew coffee maker (boxed)</span><span lang="es">Cafetera de cold brew OXO Good Grips (en caja)</span><span lang="ca">Cafetera de cold brew OXO Good Grips (a la capsa)</span></h3>
+      <div class="price"><span lang="en">€35</span><span lang="es">35 €</span><span lang="ca">35 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Makes a batch of smooth cold brew concentrate that keeps in the fridge for days. Glass carafe, rainmaker lid for even soaking. In its box. Almost impossible to get in Europe: I brought this one from the US.</p>
-    <dl><dt>Capacity</dt><dd>32 oz / about 1 L</dd><dt>Bought</dt><dd>June 2026</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Makes a batch of smooth cold brew concentrate that keeps in the fridge for days. Glass carafe, rainmaker lid for even soaking. In its box. Almost impossible to get in Europe: I brought this one from the US.</span><span lang="es">Prepara una tanda de concentrado de cold brew suave que dura días en la nevera. Jarra de vidrio y tapa difusora para empapar el café de forma uniforme. En su caja. Casi imposible de conseguir en Europa: esta la traje de EE. UU.</span><span lang="ca">Prepara una tanda de concentrat de cold brew suau que dura dies a la nevera. Gerra de vidre i tapa difusora per amarar el cafè de manera uniforme. A la capsa. Gairebé impossible de trobar a Europa: aquesta la vaig portar dels EUA.</span></p>
+    <dl><dt><span lang="en">Capacity</span><span lang="es">Capacidad</span><span lang="ca">Capacitat</span></dt><dd><span lang="en">32 oz / about 1 L</span><span lang="es">32 oz / aprox. 1 L</span><span lang="ca">32 oz / aprox. 1 L</span></dd><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">June 2026</span><span lang="es">junio de 2026</span><span lang="ca">juny de 2026</span></dd></dl>
     
   </article>
   <article class="item" id="hario">
     <div class="gallery"><a href="images/hario-01.jpg" target="_blank"><img src="images/hario-01.jpg" alt="Hario cold brew pot" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Hario Mizudashi cold brew pot</h3>
-      <div class="price">€12</div>
+      <h3><span lang="en">Hario Mizudashi cold brew pot</span><span lang="es">Jarra de cold brew Hario Mizudashi</span><span lang="ca">Gerra de cold brew Hario Mizudashi</span></h3>
+      <div class="price"><span lang="en">€12</span><span lang="es">12 €</span><span lang="ca">12 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Simple 1-litre cold brew jug with a fine mesh filter. Add coffee and water, leave it overnight in the fridge.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Simple 1-litre cold brew jug with a fine mesh filter. Add coffee and water, leave it overnight in the fridge.</span><span lang="es">Jarra sencilla de 1 litro para cold brew con filtro de malla fina. Pones café y agua y la dejas toda la noche en la nevera.</span><span lang="ca">Gerra senzilla d&#x27;1 litre per a cold brew amb filtre de malla fina. Hi poses cafè i aigua i la deixes tota la nit a la nevera.</span></p>
     
     
   </article>
-  <div class="bundle"><strong>Coffee bundle: €55</strong><br>Gooseneck kettle, OXO cold brew maker and Hario cold brew pot.</div>
+  <div class="bundle"><strong><span lang="en">Coffee bundle: €55</span><span lang="es">Pack de café: 55 €</span><span lang="ca">Pack de cafè: 55 €</span></strong><br><span lang="en">Gooseneck kettle, OXO cold brew maker and Hario cold brew pot.</span><span lang="es">Hervidor de cuello de cisne, cafetera de cold brew OXO y jarra de cold brew Hario.</span><span lang="ca">Bullidor de coll de cigne, cafetera de cold brew OXO i gerra de cold brew Hario.</span></div>
   <article class="item" id="tillreda">
     <div class="gallery"><a href="images/tillreda-01.jpg" target="_blank"><img src="images/tillreda-01.jpg" alt="IKEA TILLREDA induction hob in box" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>IKEA TILLREDA portable induction hob (boxed)</h3>
-      <div class="price">€25</div>
+      <h3><span lang="en">IKEA TILLREDA portable induction hob (boxed)</span><span lang="es">Placa de inducción portátil IKEA TILLREDA (en caja)</span><span lang="ca">Placa d&#x27;inducció portàtil IKEA TILLREDA (a la capsa)</span></h3>
+      <div class="price"><span lang="en">€25</span><span lang="es">25 €</span><span lang="ca">25 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Single-zone plug-in induction plate: an extra burner for parties, a studio flat or hot pot at the table.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Single-zone plug-in induction plate: an extra burner for parties, a studio flat or hot pot at the table.</span><span lang="es">Placa de inducción de un fuego que se enchufa: un fuego extra para fiestas, un estudio o una fondue china en la mesa.</span><span lang="ca">Placa d&#x27;inducció d&#x27;un foc que s&#x27;endolla: un foc extra per a festes, un estudi o una fondue xinesa a taula.</span></p>
     
     
   </article>
   <article class="item" id="pots">
-    <div class="gallery"><a href="images/pots-01.jpg" target="_blank"><img src="images/pots-01.jpg" alt="DEIK stainless pot with glass lid" width="1200" height="1600" loading="lazy"></a><a href="images/pots-02.jpg" target="_blank"><img src="images/pots-02.jpg" alt="DEIK stainless pot, inside" width="1200" height="1600" loading="lazy"></a><a href="images/pots-03.jpg" target="_blank"><img src="images/pots-03.jpg" alt="DEIK pot base" width="1200" height="1600" loading="lazy"></a><a href="images/pots-04.jpg" target="_blank"><img src="images/pots-04.jpg" alt="Tempered glass lid" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/pots-01.jpg" target="_blank"><img src="images/pots-01.jpg" alt="DEIK stainless pot with glass lid" width="1200" height="1600" loading="lazy"></a><a href="images/pots-02.jpg" target="_blank"><img src="images/pots-02.jpg" alt="DEIK stainless pot, inside" width="1200" height="1600" loading="lazy"></a><a href="images/pots-03.jpg" target="_blank"><img src="images/pots-03.jpg" alt="DEIK pot base" width="1200" height="1600" loading="lazy"></a><a href="images/pots-04.jpg" target="_blank"><img src="images/pots-04.jpg" alt="Tempered glass lid" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 4</span></div>
+    <div class="hint more"><span lang="en">4 photos: swipe sideways or use the arrows</span><span lang="es">4 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">4 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>DEIK stainless steel pots with glass lids</h3>
-      <div class="price">€20</div>
+      <h3><span lang="en">DEIK stainless steel pots with glass lids</span><span lang="es">Ollas DEIK de acero inoxidable con tapas de vidrio</span><span lang="ca">Olles DEIK d&#x27;acer inoxidable amb tapes de vidre</span></h3>
+      <div class="price"><span lang="en">€20</span><span lang="es">20 €</span><span lang="ca">20 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Sturdy stainless pots from a DEIK set, with tempered glass lids. Work on induction. Normal signs of use on the bases.</p>
-    <dl><dt>Bought</dt><dd>May 2018</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Sturdy stainless pots from a DEIK set, with tempered glass lids. Work on induction. Normal signs of use on the bases.</span><span lang="es">Ollas robustas de acero inoxidable de un juego DEIK, con tapas de vidrio templado. Aptas para inducción. Marcas de uso normales en la base.</span><span lang="ca">Olles robustes d&#x27;acer inoxidable d&#x27;un joc DEIK, amb tapes de vidre temperat. Aptes per a inducció. Marques d&#x27;ús normals a la base.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">May 2018</span><span lang="es">mayo de 2018</span><span lang="ca">maig de 2018</span></dd></dl>
     
   </article>
   <article class="item" id="pan">
-    <div class="gallery"><a href="images/pan-01.jpg" target="_blank"><img src="images/pan-01.jpg" alt="Tramontina stainless frying pan" width="1200" height="1600" loading="lazy"></a><a href="images/pan-02.jpg" target="_blank"><img src="images/pan-02.jpg" alt="Tramontina pan base" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/pan-01.jpg" target="_blank"><img src="images/pan-01.jpg" alt="Tramontina stainless frying pan" width="1200" height="1600" loading="lazy"></a><a href="images/pan-02.jpg" target="_blank"><img src="images/pan-02.jpg" alt="Tramontina pan base" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Tramontina Grain 30 cm stainless frying pan</h3>
-      <div class="price">€20</div>
+      <h3><span lang="en">Tramontina Grain 30 cm stainless frying pan</span><span lang="es">Sartén de acero inoxidable Tramontina Grain de 30 cm</span><span lang="ca">Paella d&#x27;acer inoxidable Tramontina Grain de 30 cm</span></h3>
+      <div class="price"><span lang="en">€35</span><span lang="es">35 €</span><span lang="ca">35 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Big 30 cm tri-ply stainless pan for frying, browning and searing. Works on induction, gas and electric, and goes in the oven. Some discolouration from use, but nothing that affects cooking.</p>
-    <dl><dt>Bought</dt><dd>July 2021</dd><dt>New price</dt><dd>€60</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Big 30 cm tri-ply stainless pan for frying, browning and searing. Works on induction, gas and electric, and goes in the oven. Some discolouration from use, but nothing that affects cooking.</span><span lang="es">Sartén grande de 30 cm de acero inoxidable de triple capa para freír, dorar y sellar. Funciona en inducción, gas y vitro, y va al horno. Algo de decoloración por el uso, nada que afecte al cocinar.</span><span lang="ca">Paella gran de 30 cm d&#x27;acer inoxidable de triple capa per fregir, daurar i segellar. Funciona en inducció, gas i vitro, i va al forn. Una mica de decoloració per l&#x27;ús, res que afecti a l&#x27;hora de cuinar.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">July 2021</span><span lang="es">julio de 2021</span><span lang="ca">juliol de 2021</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">€60</span><span lang="es">60 €</span><span lang="ca">60 €</span></dd></dl>
     
   </article>
   <article class="item" id="paella">
-    <div class="gallery"><a href="images/paella-01.jpg" target="_blank"><img src="images/paella-01.jpg" alt="Enamelled paella pan" width="1200" height="1600" loading="lazy"></a><a href="images/paella-02.jpg" target="_blank"><img src="images/paella-02.jpg" alt="Paella pan underside" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/paella-01.jpg" target="_blank"><img src="images/paella-01.jpg" alt="Enamelled paella pan" width="1200" height="1600" loading="lazy"></a><a href="images/paella-02.jpg" target="_blank"><img src="images/paella-02.jpg" alt="Paella pan underside" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Enamelled paella pan</h3>
-      <div class="price">€8</div>
+      <h3><span lang="en">Enamelled paella pan</span><span lang="es">Paellera esmaltada</span><span lang="ca">Paella esmaltada</span></h3>
+      <div class="price"><span lang="en">€8</span><span lang="es">8 €</span><span lang="ca">8 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Classic speckled enamelled-steel paellera.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Classic speckled enamelled-steel paellera.</span><span lang="es">Paellera clásica de acero esmaltado moteado.</span><span lang="ca">Paella clàssica d&#x27;acer esmaltat clapejat.</span></p>
     
     
   </article>
   <article class="item" id="colander">
     <div class="gallery"><a href="images/colander-01.jpg" target="_blank"><img src="images/colander-01.jpg" alt="Stainless colander and steamer insert" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Stainless colander and steamer insert</h3>
-      <div class="price">€8</div>
+      <h3><span lang="en">Stainless colander and steamer insert</span><span lang="es">Escurridor de acero inoxidable y cesta para vapor</span><span lang="ca">Escorredor d&#x27;acer inoxidable i cistella per al vapor</span></h3>
+      <div class="price"><span lang="en">€8</span><span lang="es">8 €</span><span lang="ca">8 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>A footed colander plus a pasta/steamer insert with handles.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">A footed colander plus a pasta/steamer insert with handles.</span><span lang="es">Un escurridor con patas y una cesta con asas para pasta o para cocinar al vapor.</span><span lang="ca">Un escorredor amb potes i una cistella amb nanses per a pasta o per cuinar al vapor.</span></p>
     
     
   </article>
   <article class="item" id="pepper">
     <div class="gallery"><a href="images/pepper-01.jpg" target="_blank"><img src="images/pepper-01.jpg" alt="Tall dark wooden pepper mill" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Wooden pepper mill</h3>
-      <div class="price">€8</div>
+      <h3><span lang="en">Wooden pepper mill</span><span lang="es">Molinillo de pimienta de madera</span><span lang="ca">Molinet de pebre de fusta</span></h3>
+      <div class="price"><span lang="en">€8</span><span lang="es">8 €</span><span lang="ca">8 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Tall dark-wood pepper mill with a chrome top.</p>
-    
-    
-  </article>
-  <article class="item review" id="spicerack">
-    <div class="gallery"><a href="images/spicerack-01.jpg" target="_blank"><img src="images/spicerack-01.jpg" alt="Rotating spice carousel with jars" width="1200" height="1600" loading="lazy"></a><a href="images/spicerack-02.jpg" target="_blank"><img src="images/spicerack-02.jpg" alt="Spice carousel, close-up" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
-    <div class="top">
-      <h3>Rotating stainless spice rack with jars</h3>
-      <div class="price">€15</div>
-    </div>
-    <span class="status">Available</span>
-    <p>Spinning carousel with matching stainless-lidded jars. Takes up very little counter space.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Tall dark-wood pepper mill with a chrome top.</span><span lang="es">Molinillo de pimienta alto de madera oscura con tapa cromada.</span><span lang="ca">Molinet de pebre alt de fusta fosca amb tapa cromada.</span></p>
     
     
   </article>
   <article class="item" id="trays">
-    <div class="gallery"><a href="images/trays-01.jpg" target="_blank"><img src="images/trays-01.jpg" alt="Blue patterned tray" width="1200" height="1600" loading="lazy"></a><a href="images/trays-02.jpg" target="_blank"><img src="images/trays-02.jpg" alt="Two dark grey trays" width="1200" height="1600" loading="lazy"></a><a href="images/trays-03.jpg" target="_blank"><img src="images/trays-03.jpg" alt="Two frosted plastic trays" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/trays-01.jpg" target="_blank"><img src="images/trays-01.jpg" alt="Blue patterned tray" width="1200" height="1600" loading="lazy"></a><a href="images/trays-02.jpg" target="_blank"><img src="images/trays-02.jpg" alt="Two dark grey trays" width="1200" height="1600" loading="lazy"></a><a href="images/trays-03.jpg" target="_blank"><img src="images/trays-03.jpg" alt="Two frosted plastic trays" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Serving trays (lot)</h3>
-      <div class="price">€1 each</div>
+      <h3><span lang="en">Serving trays (lot)</span><span lang="es">Bandejas (lote)</span><span lang="ca">Safates (lot)</span></h3>
+      <div class="price"><span lang="en">€1 each</span><span lang="es">1 € cada una</span><span lang="ca">1 € cadascuna</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>A blue-and-white patterned tray, two dark grey trays and two frosted plastic trays. €5 for all five.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">A blue-and-white patterned tray, two dark grey trays and two frosted plastic trays. €5 for all five.</span><span lang="es">Una bandeja estampada en azul y blanco, dos bandejas gris oscuro y dos de plástico esmerilado. 5 € las cinco.</span><span lang="ca">Una safata estampada en blau i blanc, dues safates gris fosc i dues de plàstic esmerilat. 5 € les cinc.</span></p>
     
     
   </article>
   <article class="item" id="placemats">
-    <div class="gallery"><a href="images/placemats-01.jpg" target="_blank"><img src="images/placemats-01.jpg" alt="Tile-pattern placemats" width="1600" height="1200" loading="lazy"></a><a href="images/placemats-02.jpg" target="_blank"><img src="images/placemats-02.jpg" alt="Cork back of the placemats" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/placemats-01.jpg" target="_blank"><img src="images/placemats-01.jpg" alt="Tile-pattern placemats" width="1600" height="1200" loading="lazy"></a><a href="images/placemats-02.jpg" target="_blank"><img src="images/placemats-02.jpg" alt="Cork back of the placemats" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Hydraulic-tile placemats by Estrella Salietti</h3>
-      <div class="price">€10</div>
+      <h3><span lang="en">Hydraulic-tile placemats by Estrella Salietti</span><span lang="es">Manteles individuales de baldosa hidráulica de Estrella Salietti</span><span lang="ca">Estovalles individuals de rajola hidràulica d&#x27;Estrella Salietti</span></h3>
+      <div class="price"><span lang="en">€10</span><span lang="es">10 €</span><span lang="ca">10 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Cork-backed placemats with Barcelona hydraulic-tile designs. Still in their wrapping.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Cork-backed placemats with Barcelona hydraulic-tile designs. Still in their wrapping.</span><span lang="es">Manteles individuales con base de corcho y diseños de baldosa hidráulica de Barcelona. Todavía en su envoltorio.</span><span lang="ca">Estovalles individuals amb base de suro i dissenys de rajola hidràulica de Barcelona. Encara amb l&#x27;embolcall.</span></p>
     
     
   </article>
   <article class="item" id="apron">
-    <div class="gallery"><a href="images/apron-01.jpg" target="_blank"><img src="images/apron-01.jpg" alt="Linen apron with fruit and vegetable heart" width="1200" height="1600" loading="lazy"></a><a href="images/apron-02.jpg" target="_blank"><img src="images/apron-02.jpg" alt="Apron with pocket" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/apron-01.jpg" target="_blank"><img src="images/apron-01.jpg" alt="Linen apron with fruit and vegetable heart" width="1200" height="1600" loading="lazy"></a><a href="images/apron-02.jpg" target="_blank"><img src="images/apron-02.jpg" alt="Apron with pocket" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Linen apron with fruit-and-veg heart print</h3>
-      <div class="price">€5</div>
+      <h3><span lang="en">Linen apron with fruit-and-veg heart print</span><span lang="es">Delantal de lino con estampado de corazón de frutas y verduras</span><span lang="ca">Davantal de lli amb estampat de cor de fruites i verdures</span></h3>
+      <div class="price"><span lang="en">€5</span><span lang="es">5 €</span><span lang="ca">5 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Natural linen apron with a big front pocket.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Natural linen apron with a big front pocket.</span><span lang="es">Delantal de lino natural con un gran bolsillo delantero.</span><span lang="ca">Davantal de lli natural amb una gran butxaca davantera.</span></p>
     
     
   </article>
-  <article class="item review" id="apron2">
+  <article class="item" id="apron2">
     <div class="gallery"><a href="images/apron2-01.jpg" target="_blank"><img src="images/apron2-01.jpg" alt="Grey denim apron with a big front pocket" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Grey denim apron</h3>
-      <div class="price">€5</div>
+      <h3><span lang="en">Grey denim apron</span><span lang="es">Delantal vaquero gris</span><span lang="ca">Davantal texà gris</span></h3>
+      <div class="price"><span lang="en">€5</span><span lang="es">5 €</span><span lang="ca">5 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Sturdy grey denim apron with a big front pocket.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Sturdy grey denim apron with a big front pocket.</span><span lang="es">Delantal resistente de tela vaquera gris con un gran bolsillo delantero.</span><span lang="ca">Davantal resistent de tela texana gris amb una gran butxaca davantera.</span></p>
     
     
   </article>
   </section>
   <section id="bags">
-  <h2>Bags &amp; leather</h2>
+  <h2><span lang="en">Bags &amp; leather</span><span lang="es">Bolsas y piel</span><span lang="ca">Bosses i pell</span></h2>
   <article class="item" id="transporter">
-    <div class="gallery"><a href="images/transporter-01.jpg" target="_blank"><img src="images/transporter-01.jpg" alt="Osprey Transporter Boarding Bag, front" width="1600" height="1200" loading="lazy"></a><a href="images/transporter-02.jpg" target="_blank"><img src="images/transporter-02.jpg" alt="Osprey Transporter Boarding Bag, side" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/transporter-01.jpg" target="_blank"><img src="images/transporter-01.jpg" alt="Osprey Transporter Boarding Bag, front" width="1600" height="1200" loading="lazy"></a><a href="images/transporter-02.jpg" target="_blank"><img src="images/transporter-02.jpg" alt="Osprey Transporter Boarding Bag, side" width="1600" height="1200" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Osprey Transporter Boarding Bag</h3>
-      <div class="price">€43</div>
+      <h3><span lang="en">Osprey Transporter Boarding Bag</span><span lang="es">Bolsa de cabina Osprey Transporter Boarding Bag</span><span lang="ca">Bossa de cabina Osprey Transporter Boarding Bag</span></h3>
+      <div class="price"><span lang="en">€43</span><span lang="es">43 €</span><span lang="ca">43 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Under-seat cabin bag in Smoke Grey, made from tough coated fabric. Padded laptop sleeve, organiser pockets and a sleeve that slides over a suitcase handle.</p>
-    <dl><dt>Bought</dt><dd>December 2023</dd><dt>Paid</dt><dd>€70</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Under-seat cabin bag in Smoke Grey, made from tough coated fabric. Padded laptop sleeve, organiser pockets and a sleeve that slides over a suitcase handle.</span><span lang="es">Bolsa de cabina para debajo del asiento en gris humo, de tejido recubierto muy resistente. Funda acolchada para portátil, bolsillos organizadores y una banda para pasarla por el asa de la maleta.</span><span lang="ca">Bossa de cabina per a sota del seient en gris fum, de teixit recobert molt resistent. Funda encoixinada per al portàtil, butxaques organitzadores i una banda per passar-la per la nansa de la maleta.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">December 2023</span><span lang="es">diciembre de 2023</span><span lang="ca">desembre de 2023</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€70</span><span lang="es">70 €</span><span lang="ca">70 €</span></dd></dl>
     
   </article>
   <article class="item" id="kaszer">
-    <div class="gallery"><a href="images/kaszer-01.jpg" target="_blank"><img src="images/kaszer-01.jpg" alt="Kaszer brown leather backpack, front" width="1200" height="1600" loading="lazy"></a><a href="images/kaszer-02.jpg" target="_blank"><img src="images/kaszer-02.jpg" alt="Backpack straps and back panel" width="1200" height="1600" loading="lazy"></a><a href="images/kaszer-03.jpg" target="_blank"><img src="images/kaszer-03.jpg" alt="Backpack main compartment open" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/kaszer-01.jpg" target="_blank"><img src="images/kaszer-01.jpg" alt="Kaszer brown leather backpack, front" width="1200" height="1600" loading="lazy"></a><a href="images/kaszer-02.jpg" target="_blank"><img src="images/kaszer-02.jpg" alt="Backpack straps and back panel" width="1200" height="1600" loading="lazy"></a><a href="images/kaszer-03.jpg" target="_blank"><img src="images/kaszer-03.jpg" alt="Backpack main compartment open" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Kaszer leather laptop backpack</h3>
-      <div class="price">€47</div>
+      <h3><span lang="en">Kaszer leather laptop backpack</span><span lang="es">Mochila de piel para portátil Kaszer</span><span lang="ca">Motxilla de pell per a portàtil Kaszer</span></h3>
+      <div class="price"><span lang="en">€47</span><span lang="es">47 €</span><span lang="ca">47 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Brown leather backpack with a padded laptop compartment and a flap pocket on the front. Nicely worn-in, with scuffs and creasing on the leather that give it character.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Brown leather backpack with a padded laptop compartment and a flap pocket on the front. Nicely worn-in, with scuffs and creasing on the leather that give it character.</span><span lang="es">Mochila de piel marrón con compartimento acolchado para portátil y bolsillo delantero con solapa. Con un uso que le sienta bien: roces y arrugas en la piel que le dan carácter.</span><span lang="ca">Motxilla de pell marró amb compartiment encoixinat per al portàtil i butxaca davantera amb solapa. Amb un ús que li queda bé: fregues i arrugues a la pell que li donen caràcter.</span></p>
     
     
   </article>
   <article class="item" id="organizer">
-    <div class="gallery"><a href="images/organizer-01.jpg" target="_blank"><img src="images/organizer-01.jpg" alt="Leather travel organiser open" width="1200" height="1600" loading="lazy"></a><a href="images/organizer-02.jpg" target="_blank"><img src="images/organizer-02.jpg" alt="Leather travel organiser closed" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/organizer-01.jpg" target="_blank"><img src="images/organizer-01.jpg" alt="Leather travel organiser open" width="1200" height="1600" loading="lazy"></a><a href="images/organizer-02.jpg" target="_blank"><img src="images/organizer-02.jpg" alt="Leather travel organiser closed" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Leather zip travel organiser</h3>
-      <div class="price">€23</div>
+      <h3><span lang="en">Leather zip travel organiser</span><span lang="es">Organizador de viaje de piel con cremallera</span><span lang="ca">Organitzador de viatge de pell amb cremallera</span></h3>
+      <div class="price"><span lang="en">€23</span><span lang="es">23 €</span><span lang="ca">23 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Tan leather zip-around organiser for passport, cards, tickets and a pen, with a clear ID window.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Tan leather zip-around organiser for passport, cards, tickets and a pen, with a clear ID window.</span><span lang="es">Organizador de piel color cuero con cremallera perimetral para pasaporte, tarjetas, billetes y bolígrafo, con ventanilla transparente para el DNI.</span><span lang="ca">Organitzador de pell color cuiro amb cremallera perimetral per a passaport, targetes, bitllets i bolígraf, amb finestreta transparent per al DNI.</span></p>
     
     
   </article>
   <article class="item" id="padfolio">
-    <div class="gallery"><a href="images/padfolio-01.jpg" target="_blank"><img src="images/padfolio-01.jpg" alt="Leather padfolio open" width="1200" height="1600" loading="lazy"></a><a href="images/padfolio-02.jpg" target="_blank"><img src="images/padfolio-02.jpg" alt="Leather padfolio closed" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/padfolio-01.jpg" target="_blank"><img src="images/padfolio-01.jpg" alt="Leather padfolio open" width="1200" height="1600" loading="lazy"></a><a href="images/padfolio-02.jpg" target="_blank"><img src="images/padfolio-02.jpg" alt="Leather padfolio closed" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Dark leather padfolio</h3>
-      <div class="price">€30</div>
+      <h3><span lang="en">Dark leather padfolio</span><span lang="es">Portafolios de piel oscura</span><span lang="ca">Portafolis de pell fosca</span></h3>
+      <div class="price"><span lang="en">€30</span><span lang="es">30 €</span><span lang="ca">30 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Distressed brown leather folio for an A4 notepad, with card slots and a pen loop.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Distressed brown leather folio for an A4 notepad, with card slots and a pen loop.</span><span lang="es">Portafolios de piel marrón envejecida para un bloc A4, con ranuras para tarjetas y presilla para bolígrafo.</span><span lang="ca">Portafolis de pell marró envellida per a un bloc A4, amb ranures per a targetes i passador per al bolígraf.</span></p>
     
     
   </article>
-  <article class="item review" id="jacket">
-    <div class="gallery"><a href="images/jacket-01.jpg" target="_blank"><img src="images/jacket-01.jpg" alt="Black leather jacket with patches, front" width="1200" height="1600" loading="lazy"></a><a href="images/jacket-02.jpg" target="_blank"><img src="images/jacket-02.jpg" alt="Leather jacket back with large patch" width="1200" height="1600" loading="lazy"></a><a href="images/jacket-03.jpg" target="_blank"><img src="images/jacket-03.jpg" alt="Leather jacket, patch detail" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+  <article class="item" id="jacket">
+    <div class="gwrap"><div class="gallery"><a href="images/jacket-01.jpg" target="_blank"><img src="images/jacket-01.jpg" alt="Black leather jacket with patches, front" width="1200" height="1600" loading="lazy"></a><a href="images/jacket-02.jpg" target="_blank"><img src="images/jacket-02.jpg" alt="Leather jacket back with large patch" width="1200" height="1600" loading="lazy"></a><a href="images/jacket-03.jpg" target="_blank"><img src="images/jacket-03.jpg" alt="Leather jacket, patch detail" width="1600" height="1200" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Black leather motorcycle jacket with patches</h3>
-      <div class="price">€60</div>
+      <h3><span lang="en">Black leather motorcycle jacket with patches</span><span lang="es">Chaqueta de moto de cuero negro con parches</span><span lang="ca">Jaqueta de moto de cuiro negre amb pedaços</span></h3>
+      <div class="price"><span lang="en">€60</span><span lang="es">60 €</span><span lang="ca">60 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Heavy black leather jacket covered in embroidered road-trip and motorcycle patches, including a big Minnesota patch on the back.</p>
-    <dl><dt>Size</dt><dd>TBC</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Heavy black leather jacket covered in embroidered road-trip and motorcycle patches, including a big Minnesota patch on the back.</span><span lang="es">Chaqueta gruesa de cuero negro llena de parches bordados de viajes por carretera y de motos, con un gran parche de Minnesota en la espalda.</span><span lang="ca">Jaqueta gruixuda de cuiro negre plena de pedaços brodats de viatges per carretera i de motos, amb un gran pedaç de Minnesota a l&#x27;esquena.</span></p>
+    <dl><dt><span lang="en">Size</span><span lang="es">Talla</span><span lang="ca">Talla</span></dt><dd><span lang="en">TBC</span><span lang="es">por confirmar</span><span lang="ca">per confirmar</span></dd></dl>
     
   </article>
   <article class="item" id="skooba">
-    <div class="gallery"><a href="images/skooba-01.jpg" target="_blank"><img src="images/skooba-01.jpg" alt="Skooba organiser open, elastic loops" width="1200" height="1600" loading="lazy"></a><a href="images/skooba-02.jpg" target="_blank"><img src="images/skooba-02.jpg" alt="Skooba organiser closed" width="1200" height="1600" loading="lazy"></a><a href="images/skooba-03.jpg" target="_blank"><img src="images/skooba-03.jpg" alt="Skooba organiser, front" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/skooba-01.jpg" target="_blank"><img src="images/skooba-01.jpg" alt="Skooba organiser open, elastic loops" width="1200" height="1600" loading="lazy"></a><a href="images/skooba-02.jpg" target="_blank"><img src="images/skooba-02.jpg" alt="Skooba organiser closed" width="1200" height="1600" loading="lazy"></a><a href="images/skooba-03.jpg" target="_blank"><img src="images/skooba-03.jpg" alt="Skooba organiser, front" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 3</span></div>
+    <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Skooba cable and gadget organiser</h3>
-      <div class="price">€17</div>
+      <h3><span lang="en">Skooba cable and gadget organiser</span><span lang="es">Organizador Skooba para cables y accesorios</span><span lang="ca">Organitzador Skooba per a cables i accessoris</span></h3>
+      <div class="price"><span lang="en">€17</span><span lang="es">17 €</span><span lang="ca">17 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Padded zip case with elastic loops and mesh pockets that keeps chargers, cables and adapters in order.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Padded zip case with elastic loops and mesh pockets that keeps chargers, cables and adapters in order.</span><span lang="es">Estuche acolchado con cremallera, gomas elásticas y bolsillos de malla para tener ordenados cargadores, cables y adaptadores.</span><span lang="ca">Estoig encoixinat amb cremallera, gomes elàstiques i butxaques de malla per tenir endreçats carregadors, cables i adaptadors.</span></p>
     
     
   </article>
   </section>
   <section id="home">
-  <h2>Home &amp; leisure</h2>
+  <h2><span lang="en">Home &amp; leisure</span><span lang="es">Hogar y ocio</span><span lang="ca">Llar i lleure</span></h2>
   <article class="item" id="fans">
-    <div class="gallery"><a href="images/fans-01.jpg" target="_blank"><img src="images/fans-01.jpg" alt="Honeywell HT900 turbo fan" width="1200" height="1600" loading="lazy"></a><a href="images/fans-02.jpg" target="_blank"><img src="images/fans-02.jpg" alt="Second Honeywell turbo fan" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/fans-01.jpg" target="_blank"><img src="images/fans-01.jpg" alt="Honeywell HT900 turbo fan" width="1200" height="1600" loading="lazy"></a><a href="images/fans-02.jpg" target="_blank"><img src="images/fans-02.jpg" alt="Second Honeywell turbo fan" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Honeywell HT900 turbo fans (2 available)</h3>
-      <div class="price">€12 each</div>
+      <h3><span lang="en">Honeywell HT900 turbo fans (2 available)</span><span lang="es">Ventiladores turbo Honeywell HT900 (hay 2)</span><span lang="ca">Ventiladors turbo Honeywell HT900 (n&#x27;hi ha 2)</span></h3>
+      <div class="price"><span lang="en">€12 each</span><span lang="es">12 € cada uno</span><span lang="ca">12 € cadascun</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Compact, powerful table or floor fans with 3 speeds and a 90° tilting head. Both for €20.</p>
-    <dl><dt>Bought</dt><dd>2022 and 2023</dd><dt>New price</dt><dd>about €30 each</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Compact, powerful table or floor fans with 3 speeds and a 90° tilting head. Both for €20.</span><span lang="es">Ventiladores de mesa o de suelo compactos y potentes, con 3 velocidades y cabezal inclinable 90°. Los dos por 20 €.</span><span lang="ca">Ventiladors de taula o de terra compactes i potents, amb 3 velocitats i capçal inclinable 90°. Tots dos per 20 €.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">2022 and 2023</span><span lang="es">2022 y 2023</span><span lang="ca">2022 i 2023</span></dd><dt><span lang="en">New price</span><span lang="es">Precio nuevo</span><span lang="ca">Preu nou</span></dt><dd><span lang="en">about €30 each</span><span lang="es">unos 30 € cada uno</span><span lang="ca">uns 30 € cadascun</span></dd></dl>
     
   </article>
   <article class="item" id="ladder">
     <div class="gallery"><a href="images/ladder-01.jpg" target="_blank"><img src="images/ladder-01.jpg" alt="Folding aluminium step ladder" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Aluminium step ladder (3 steps)</h3>
-      <div class="price">€20</div>
+      <h3><span lang="en">Aluminium step ladder (3 steps)</span><span lang="es">Escalera de aluminio (3 peldaños)</span><span lang="ca">Escala d&#x27;alumini (3 graons)</span></h3>
+      <div class="price"><span lang="en">€20</span><span lang="es">20 €</span><span lang="ca">20 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Light folding step ladder with a top tray.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Light folding step ladder with a top tray.</span><span lang="es">Escalera plegable ligera con bandeja arriba.</span><span lang="ca">Escala plegable lleugera amb safata a dalt.</span></p>
     
     
   </article>
-  <article class="item review" id="vacuum">
-    <div class="gallery"><a href="images/vacuum-01.jpg" target="_blank"><img src="images/vacuum-01.jpg" alt="Rowenta Swift Power Cyclonic vacuum" width="1200" height="1600" loading="lazy"></a><a href="images/vacuum-02.jpg" target="_blank"><img src="images/vacuum-02.jpg" alt="Rowenta vacuum body and dust container" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+  <article class="item" id="vacuum">
+    <div class="gwrap"><div class="gallery"><a href="images/vacuum-01.jpg" target="_blank"><img src="images/vacuum-01.jpg" alt="Rowenta Swift Power Cyclonic vacuum" width="1200" height="1600" loading="lazy"></a><a href="images/vacuum-02.jpg" target="_blank"><img src="images/vacuum-02.jpg" alt="Rowenta vacuum body and dust container" width="1600" height="1200" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Rowenta Swift Power Cyclonic vacuum cleaner</h3>
-      <div class="price">€40</div>
+      <h3><span lang="en">Rowenta Swift Power Cyclonic vacuum cleaner</span><span lang="es">Aspiradora Rowenta Swift Power Cyclonic</span><span lang="ca">Aspiradora Rowenta Swift Power Cyclonic</span></h3>
+      <div class="price"><span lang="en">€40</span><span lang="es">40 €</span><span lang="ca">40 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Bagless 750 W cylinder vacuum with a washable HEPA filter. Light enough to carry up and down stairs.</p>
-    <dl><dt>Model</dt><dd>RO2933</dd><dt>Bought</dt><dd>October 2023</dd><dt>Paid</dt><dd>€81</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Bagless 750 W cylinder vacuum with a washable HEPA filter. Light enough to carry up and down stairs.</span><span lang="es">Aspiradora de trineo sin bolsa de 750 W con filtro HEPA lavable. Lo bastante ligera para subirla y bajarla por la escalera.</span><span lang="ca">Aspiradora de trineu sense bossa de 750 W amb filtre HEPA rentable. Prou lleugera per pujar-la i baixar-la per l&#x27;escala.</span></p>
+    <dl><dt><span lang="en">Model</span><span lang="es">Modelo</span><span lang="ca">Model</span></dt><dd><span lang="en">RO2933</span><span lang="es">RO2933</span><span lang="ca">RO2933</span></dd><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">October 2023</span><span lang="es">octubre de 2023</span><span lang="ca">octubre de 2023</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€81</span><span lang="es">81 €</span><span lang="ca">81 €</span></dd></dl>
     
   </article>
-  <article class="item review" id="scale">
+  <article class="item" id="scale">
     <div class="gallery"><a href="images/scale-01.jpg" target="_blank"><img src="images/scale-01.jpg" alt="TANITA glass digital bathroom scale" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>TANITA HD-380 glass bathroom scale</h3>
-      <div class="price">€15</div>
+      <h3><span lang="en">TANITA HD-380 glass bathroom scale</span><span lang="es">Báscula de baño de cristal TANITA HD-380</span><span lang="ca">Bàscula de bany de vidre TANITA HD-380</span></h3>
+      <div class="price"><span lang="en">€15</span><span lang="es">15 €</span><span lang="ca">15 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Slim tempered-glass digital scale from the Japanese specialist Tanita.</p>
-    <dl><dt>Bought</dt><dd>September 2025</dd><dt>Paid</dt><dd>€30</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Slim tempered-glass digital scale from the Japanese specialist Tanita. Much more accurate and consistent than most bathroom scales.</span><span lang="es">Báscula digital fina de cristal templado del especialista japonés Tanita. Mucho más precisa y constante que la mayoría de básculas de baño.</span><span lang="ca">Bàscula digital fina de vidre temperat de l&#x27;especialista japonès Tanita. Molt més precisa i constant que la majoria de bàscules de bany.</span></p>
+    <dl><dt><span lang="en">Bought</span><span lang="es">Comprado</span><span lang="ca">Comprat</span></dt><dd><span lang="en">September 2025</span><span lang="es">septiembre de 2025</span><span lang="ca">setembre de 2025</span></dd><dt><span lang="en">Paid</span><span lang="es">Pagué</span><span lang="ca">Vaig pagar</span></dt><dd><span lang="en">€30</span><span lang="es">30 €</span><span lang="ca">30 €</span></dd></dl>
     
   </article>
-  <article class="item review" id="laundry">
+  <article class="item" id="laundry">
     <div class="gallery"><a href="images/laundry-01.jpg" target="_blank"><img src="images/laundry-01.jpg" alt="Dark brown rattan-look laundry basket" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Rattan-look laundry basket with lid</h3>
-      <div class="price">€8</div>
+      <h3><span lang="en">Rattan-look laundry basket with lid</span><span lang="es">Cesto para la ropa sucia con tapa, efecto ratán</span><span lang="ca">Cistell per a la roba bruta amb tapa, efecte ratan</span></h3>
+      <div class="price"><span lang="en">€8</span><span lang="es">8 €</span><span lang="ca">8 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Tall plastic laundry hamper with a woven look, lid and handle.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Tall plastic laundry hamper with a woven look, lid and handle.</span><span lang="es">Cesto alto de plástico con aspecto trenzado, tapa y asa.</span><span lang="ca">Cistell alt de plàstic amb aspecte trenat, tapa i nansa.</span></p>
     
     
   </article>
-  <article class="item review" id="closet">
+  <article class="item" id="closet">
     <div class="gallery"><a href="images/closet-01.jpg" target="_blank"><img src="images/closet-01.jpg" alt="Hanging fabric closet organiser" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Hanging closet shelves</h3>
-      <div class="price">€5</div>
+      <h3><span lang="en">Hanging closet shelves (white or black)</span><span lang="es">Estantes colgantes para armario (blanco o negro)</span><span lang="ca">Prestatges penjants per a armari (blanc o negre)</span></h3>
+      <div class="price"><span lang="en">€5</span><span lang="es">5 €</span><span lang="ca">5 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Fabric shelf unit that hangs from a wardrobe rail: instant extra shelves for jumpers and towels.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Fabric shelf unit that hangs from a wardrobe rail: instant extra shelves for jumpers and towels. A black one is also available.</span><span lang="es">Estantería de tela que se cuelga de la barra del armario: estantes extra al instante para jerséis y toallas. También hay uno negro.</span><span lang="ca">Prestatgeria de roba que es penja de la barra de l&#x27;armari: prestatges extra a l&#x27;instant per a jerseis i tovalloles. També n&#x27;hi ha un de negre.</span></p>
     
     
   </article>
-  <article class="item review" id="shoes">
+  <article class="item" id="shoes">
     <div class="gallery"><a href="images/shoes-01.jpg" target="_blank"><img src="images/shoes-01.jpg" alt="Over-door shoe organiser with mesh pockets" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Over-door shoe organiser</h3>
-      <div class="price">€5</div>
+      <h3><span lang="en">Over-door shoe organiser</span><span lang="es">Zapatero para colgar en la puerta</span><span lang="ca">Sabater per penjar a la porta</span></h3>
+      <div class="price"><span lang="en">€5</span><span lang="es">5 €</span><span lang="ca">5 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Hangs over a door with metal hooks. Lots of mesh pockets for shoes or odds and ends.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Hangs over a door with metal hooks. Lots of mesh pockets for shoes or odds and ends.</span><span lang="es">Se cuelga de la puerta con ganchos metálicos. Muchos bolsillos de malla para zapatos o cosas sueltas.</span><span lang="ca">Es penja a la porta amb ganxos metàl·lics. Moltes butxaques de malla per a sabates o coses soltes.</span></p>
     
     
   </article>
   <article class="item" id="hooks">
     <div class="gallery"><a href="images/hooks-01.jpg" target="_blank"><img src="images/hooks-01.jpg" alt="Over-door rack with blue ball hooks" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Over-door hook rack</h3>
-      <div class="price">€5</div>
+      <h3><span lang="en">Over-door hook rack</span><span lang="es">Perchero de ganchos para la puerta</span><span lang="ca">Penjador de ganxos per a la porta</span></h3>
+      <div class="price"><span lang="en">€5</span><span lang="es">5 €</span><span lang="ca">5 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Hangs over a door, no drilling. Eight hooks with blue ball ends.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Hangs over a door, no drilling. Eight hooks with blue ball ends.</span><span lang="es">Se cuelga de la puerta, sin taladrar. Ocho ganchos con bolitas azules en la punta.</span><span lang="ca">Es penja a la porta, sense foradar. Vuit ganxos amb boletes blaves a la punta.</span></p>
     
     
   </article>
   <article class="item" id="lights">
-    <div class="gallery"><a href="images/lights-01.jpg" target="_blank"><img src="images/lights-01.jpg" alt="Warm white LED string lights" width="1200" height="1600" loading="lazy"></a><a href="images/lights-02.jpg" target="_blank"><img src="images/lights-02.jpg" alt="LED lights label" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/lights-01.jpg" target="_blank"><img src="images/lights-01.jpg" alt="Warm white LED string lights" width="1200" height="1600" loading="lazy"></a><a href="images/lights-02.jpg" target="_blank"><img src="images/lights-02.jpg" alt="LED lights label" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Warm white LED string lights</h3>
-      <div class="price">€5</div>
+      <h3><span lang="en">Warm white LED string lights</span><span lang="es">Guirnalda LED de luz blanca cálida</span><span lang="ca">Garlanda LED de llum blanca càlida</span></h3>
+      <div class="price"><span lang="en">€5</span><span lang="es">5 €</span><span lang="ca">5 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Long string of warm white LEDs, rated for outdoor use (IP44).</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Long string of warm white LEDs, rated for outdoor use (IP44).</span><span lang="es">Guirnalda larga de LED blanco cálido, apta para exterior (IP44).</span><span lang="ca">Garlanda llarga de LED blanc càlid, apta per a exterior (IP44).</span></p>
     
     
   </article>
-  <article class="item review" id="cables">
-    <div class="gallery"><a href="images/cables-01.jpg" target="_blank"><img src="images/cables-01.jpg" alt="Long black extension cable" width="1600" height="1200" loading="lazy"></a><a href="images/cables-02.jpg" target="_blank"><img src="images/cables-02.jpg" alt="White 3-socket power strip" width="1600" height="1200" loading="lazy"></a><a href="images/cables-03.jpg" target="_blank"><img src="images/cables-03.jpg" alt="Plug adapter" width="1200" height="1600" loading="lazy"></a><a href="images/cables-04.jpg" target="_blank"><img src="images/cables-04.jpg" alt="White extension cable" width="1600" height="1200" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+  <article class="item" id="cables">
+    <div class="gwrap"><div class="gallery"><a href="images/cables-01.jpg" target="_blank"><img src="images/cables-01.jpg" alt="Long black extension cable" width="1600" height="1200" loading="lazy"></a><a href="images/cables-02.jpg" target="_blank"><img src="images/cables-02.jpg" alt="White 3-socket power strip" width="1600" height="1200" loading="lazy"></a><a href="images/cables-03.jpg" target="_blank"><img src="images/cables-03.jpg" alt="Plug adapter" width="1200" height="1600" loading="lazy"></a><a href="images/cables-04.jpg" target="_blank"><img src="images/cables-04.jpg" alt="White extension cable" width="1600" height="1200" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 4</span></div>
+    <div class="hint more"><span lang="en">4 photos: swipe sideways or use the arrows</span><span lang="es">4 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">4 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Extension cables, power strips and plug adapters</h3>
-      <div class="price">€5 each</div>
+      <h3><span lang="en">Extension cables, power strips and plug adapters</span><span lang="es">Alargadores, regletas y adaptadores de enchufe</span><span lang="ca">Allargadors, regletes i adaptadors d&#x27;endoll</span></h3>
+      <div class="price"><span lang="en">€5 each</span><span lang="es">5 € cada uno</span><span lang="ca">5 € cadascun</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Long black and white extension cables, a white 3-socket power strip and plug adapters. I have more than the photos show, so ask for what you need.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Long black and white extension cables, a white 3-socket power strip and plug adapters. I have more than the photos show, so ask for what you need.</span><span lang="es">Alargadores largos negros y blancos, una regleta blanca de 3 tomas y adaptadores de enchufe. Tengo más de lo que sale en las fotos, así que pregúntame por lo que necesites.</span><span lang="ca">Allargadors llargs negres i blancs, una regleta blanca de 3 preses i adaptadors d&#x27;endoll. En tinc més del que surt a les fotos, així que pregunta&#x27;m pel que necessitis.</span></p>
     
     
   </article>
   <article class="item" id="parkla">
     <div class="gallery"><a href="images/parkla-01.jpg" target="_blank"><img src="images/parkla-01.jpg" alt="IKEA PÄRKLA storage case" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>IKEA PÄRKLA storage case</h3>
-      <div class="price">€1</div>
+      <h3><span lang="en">IKEA PÄRKLA storage case</span><span lang="es">Funda de almacenaje IKEA PÄRKLA</span><span lang="ca">Funda d&#x27;emmagatzematge IKEA PÄRKLA</span></h3>
+      <div class="price"><span lang="en">€1</span><span lang="es">1 €</span><span lang="ca">1 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Zip-top fabric storage case for clothes, bedding or under-bed storage.</p>
-    <dl><dt>Size</dt><dd>55 × 49 × 19 cm</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Zip-top fabric storage case for clothes, bedding or under-bed storage.</span><span lang="es">Funda de tela con cremallera para guardar ropa o ropa de cama, o debajo de la cama.</span><span lang="ca">Funda de roba amb cremallera per guardar roba o roba de llit, o sota el llit.</span></p>
+    <dl><dt><span lang="en">Size</span><span lang="es">Talla</span><span lang="ca">Talla</span></dt><dd><span lang="en">55 × 49 × 19 cm</span><span lang="es">55 × 49 × 19 cm</span><span lang="ca">55 × 49 × 19 cm</span></dd></dl>
     
   </article>
   <article class="item" id="juggling">
     <div class="gallery"><a href="images/juggling-01.jpg" target="_blank"><img src="images/juggling-01.jpg" alt="Three juggling clubs: green, blue and red" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Juggling clubs (set of 3)</h3>
-      <div class="price">€19</div>
+      <h3><span lang="en">Juggling clubs (set of 3)</span><span lang="es">Mazas de malabares (juego de 3)</span><span lang="ca">Maces de malabars (joc de 3)</span></h3>
+      <div class="price"><span lang="en">€19</span><span lang="es">19 €</span><span lang="ca">19 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Three full-size clubs in green, blue and red.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Three full-size clubs in green, blue and red.</span><span lang="es">Tres mazas de tamaño completo en verde, azul y rojo.</span><span lang="ca">Tres maces de mida completa en verd, blau i vermell.</span></p>
     
     
   </article>
-  <article class="item review" id="bikelights">
-    <div class="gallery"><a href="images/bikelights-01.jpg" target="_blank"><img src="images/bikelights-01.jpg" alt="Light &amp; Motion Urban 350 front light" width="1200" height="1600" loading="lazy"></a><a href="images/bikelights-02.jpg" target="_blank"><img src="images/bikelights-02.jpg" alt="Red rear bike light" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+  <article class="item" id="bikelights">
+    <div class="gwrap"><div class="gallery"><a href="images/bikelights-01.jpg" target="_blank"><img src="images/bikelights-01.jpg" alt="Light &amp; Motion Urban 350 front light" width="1200" height="1600" loading="lazy"></a><a href="images/bikelights-02.jpg" target="_blank"><img src="images/bikelights-02.jpg" alt="Red rear bike light" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Bike lights: Light &amp; Motion Urban 350 + red tail light</h3>
-      <div class="price">€15</div>
+      <h3><span lang="en">Bike lights: Light &amp; Motion Urban 350 + red tail light (set)</span><span lang="es">Luces de bici: Light &amp; Motion Urban 350 + luz trasera roja (juego)</span><span lang="ca">Llums de bici: Light &amp; Motion Urban 350 + llum posterior vermell (joc)</span></h3>
+      <div class="price"><span lang="en">€25</span><span lang="es">25 €</span><span lang="ca">25 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Bright USB-rechargeable front light with handlebar mount, plus a red rear light with a rubber strap.</p>
-    <dl><dt>Front light new price</dt><dd>about $50</dd></dl>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Extremely bright USB-rechargeable front light with handlebar mount, plus a red rear light with a rubber strap. The Urban 350 won OutdoorGearLab&#x27;s Best Buy award for its bright, wide beam.</span><span lang="es">Luz delantera potentísima recargable por USB, con soporte para manillar, y una luz trasera roja con cinta de goma. La Urban 350 ganó el premio Best Buy de OutdoorGearLab por su haz luminoso y amplio.</span><span lang="ca">Llum davanter potentíssim recarregable per USB, amb suport per al manillar, i un llum posterior vermell amb cinta de goma. L&#x27;Urban 350 va guanyar el premi Best Buy d&#x27;OutdoorGearLab pel seu feix lluminós i ampli.</span></p>
+    
     
   </article>
-  <article class="item review" id="pump">
+  <article class="item" id="pump">
     <div class="gallery"><a href="images/pump-01.jpg" target="_blank"><img src="images/pump-01.jpg" alt="Foot pump with pressure gauge" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Tap to enlarge</div>
+    <div class="hint"><span lang="en">Tap to enlarge</span><span lang="es">Toca para ampliar</span><span lang="ca">Toca per ampliar</span></div>
     <div class="top">
-      <h3>Foot pump with pressure gauge</h3>
-      <div class="price">€8</div>
+      <h3><span lang="en">Foot pump with pressure gauge</span><span lang="es">Bomba de pie con manómetro</span><span lang="ca">Bomba de peu amb manòmetre</span></h3>
+      <div class="price"><span lang="en">€8</span><span lang="es">8 €</span><span lang="ca">8 €</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Twin-cylinder foot pump with a gauge, for bike tyres, balls and air mattresses.</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Twin-cylinder foot pump with a gauge, for bike tyres, balls and air mattresses.</span><span lang="es">Bomba de pie de doble cilindro con manómetro, para ruedas de bici, balones y colchones hinchables.</span><span lang="ca">Bomba de peu de doble cilindre amb manòmetre, per a rodes de bici, pilotes i matalassos inflables.</span></p>
     
     
   </article>
   </section>
   <section id="books">
-  <h2>Books</h2>
+  <h2><span lang="en">Books</span><span lang="es">Libros</span><span lang="ca">Llibres</span></h2>
+  <p class="snote"><span lang="en">Various books in Serbian, Catalan and Spanish: the ones pictured plus a few more. All free.</span><span lang="es">Varios libros en serbio, catalán y castellano: los de la foto y algunos más. Todos gratis.</span><span lang="ca">Diversos llibres en serbi, català i castellà: els de la foto i uns quants més. Tots gratis.</span></p>
   <article class="item" id="books">
-    <div class="gallery"><a href="images/books-01.jpg" target="_blank"><img src="images/books-01.jpg" alt="Stack of language and Catalan books" width="1600" height="1200" loading="lazy"></a><a href="images/books-02.jpg" target="_blank"><img src="images/books-02.jpg" alt="Stack of books, another angle" width="1200" height="1600" loading="lazy"></a></div>
-    <div class="hint">Swipe for more photos, tap to enlarge</div>
+    <div class="gwrap"><div class="gallery"><a href="images/books-01.jpg" target="_blank"><img src="images/books-01.jpg" alt="Stack of language and Catalan books" width="1600" height="1200" loading="lazy"></a><a href="images/books-02.jpg" target="_blank"><img src="images/books-02.jpg" alt="Stack of books, another angle" width="1200" height="1600" loading="lazy"></a></div><button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button><button type="button" class="gbtn gnext" aria-label="Next photo">›</button><span class="gcount">1 / 2</span></div>
+    <div class="hint more"><span lang="en">2 photos: swipe sideways or use the arrows</span><span lang="es">2 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">2 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
-      <h3>Language learning and Catalan books</h3>
-      <div class="price">Free</div>
+      <h3><span lang="en">Language learning and Catalan books</span><span lang="es">Libros para aprender idiomas y libros en catalán</span><span lang="ca">Llibres per aprendre idiomes i llibres en català</span></h3>
+      <div class="price"><span lang="en">Free</span><span lang="es">Gratis</span><span lang="ca">Gratis</span></div>
     </div>
-    <span class="status">Available</span>
-    <p>Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini dictionary, a Turkish–French dictionary (Fono), El Petit Príncep and Història d&#x27;un piano by Ramon Gener in Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker &amp; Glass (cocktails).</p>
+    <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
+    <p><span lang="en">Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini dictionary, a Turkish–French dictionary (Fono), El Petit Príncep and Història d&#x27;un piano by Ramon Gener in Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker &amp; Glass (cocktails).</span><span lang="es">Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionario español–ruso, un diccionario turco–francés (Fono), El Petit Príncep e Història d&#x27;un piano de Ramon Gener en catalán, Pagesos de ciutat, un título en portugués y Jigger, Beaker &amp; Glass (cócteles).</span><span lang="ca">Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionari espanyol–rus, un diccionari turc–francès (Fono), El Petit Príncep i Història d&#x27;un piano de Ramon Gener, Pagesos de ciutat, un títol en portuguès i Jigger, Beaker &amp; Glass (còctels).</span></p>
     
     
   </article>
@@ -779,9 +793,41 @@
   <!-- FREE STUFF section goes here later -->
 
   <footer>
-    <p>Last updated 6 December 2026. If an item is listed as available, it's still available.</p>
-    <p>Also selling in Lisbon: <a href="../lisbon/">see what's there</a>.</p>
+    <p><span lang="en">Last updated 6 December 2026. If an item is listed as available, it's still available.</span><span lang="es">Última actualización: 6 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.</span><span lang="ca">Darrera actualització: 6 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és.</span></p>
+    <p><span lang="en">Also selling in Lisbon: <a href="../lisbon/">see what's there</a>.</span><span lang="es">También vendo cosas en Lisboa: <a href="../lisbon/">échales un vistazo</a>.</span><span lang="ca">També venc coses a Lisboa: <a href="../lisbon/">fes-hi un cop d'ull</a>.</span></p>
   </footer>
 </div>
+<script>
+(function(){
+  var html=document.documentElement, btns=document.querySelectorAll('.lang button');
+  var titles={en:'For sale in Barcelona – Mose Hayward',es:'En venta en Barcelona – Mose Hayward',ca:'En venda a Barcelona – Mose Hayward'};
+  function set(l){
+    html.lang=l; document.title=titles[l];
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.set===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  var nav=(navigator.language||'').toLowerCase();
+  var guess=nav.indexOf('ca')===0?'ca':nav.indexOf('es')===0?'es':'en';
+  set(titles[q]?q:(titles[saved]?saved:guess));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+
+  document.querySelectorAll('.gwrap').forEach(function(w){
+    var g=w.querySelector('.gallery'), prev=w.querySelector('.gprev'), next=w.querySelector('.gnext'), cnt=w.querySelector('.gcount');
+    var items=g.querySelectorAll('a'), n=items.length;
+    function idx(){var x=g.scrollLeft,best=0;items.forEach(function(a,i){if(a.offsetLeft-g.offsetLeft<=x+20)best=i});return best}
+    function update(){
+      var atEnd=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;
+      var i=atEnd?n-1:idx();
+      cnt.textContent=(i+1)+' / '+n;
+      prev.hidden=g.scrollLeft<=4; next.hidden=atEnd; w.classList.toggle('end',atEnd);
+    }
+    function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));g.scrollTo({left:items[i].offsetLeft-g.offsetLeft,behavior:'smooth'})}
+    prev.addEventListener('click',function(){go(-1)}); next.addEventListener('click',function(){go(1)});
+    g.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+  });
+})();
+</script>
 </body>
 </html>
