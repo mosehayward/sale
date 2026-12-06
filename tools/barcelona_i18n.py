@@ -4,6 +4,7 @@
 
 UI = {
   "title": ("For sale in Barcelona – Mose Hayward", "En venta en Barcelona – Mose Hayward", "En venda a Barcelona – Mose Hayward"),
+  "brand": ("Mose Stuff Sale", "El mercadillo de Mose", "El mercadet del Mose"),
   "h1": ("For sale in Barcelona", "En venta en Barcelona", "En venda a Barcelona"),
   "sub": ("Moving sale! Take these tear-soaked treasures off my hands as I leave my dear Barcelona flat behind.",
           "¡Venta por mudanza! Llévate estos tesoros empapados en lágrimas mientras dejo atrás mi querido piso de Barcelona.",

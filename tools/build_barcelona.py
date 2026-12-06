@@ -151,19 +151,20 @@ page = f'''<!DOCTYPE html>
   .wrap{{max-width:720px;margin:0 auto;padding:28px 20px 64px}}
   a{{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}}
   h1,h2,h3{{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15;margin:0}}
-  h1{{font-size:40px;margin:26px 0 10px}}
+  h1{{font-size:40px;margin:18px 0 10px}}
   h2{{font-size:30px;margin:56px 0 0;padding-bottom:8px;border-bottom:2px solid var(--accent)}}
   h3{{font-size:23px}}
-  .me{{display:flex;align-items:flex-end;gap:12px;font-family:"Young Serif",Georgia,serif;font-size:18px}}
-  .me img{{display:block;width:160px;height:auto;border-radius:6px;border:2px solid var(--ground)}}
-  @media (max-width:520px){{.me img{{width:120px}}}}
+  .me{{font-family:"Young Serif",Georgia,serif;font-size:20px}}
+  .portrait{{float:left;width:160px;height:auto;margin:18px 22px 10px 0;border-radius:6px;border:2px solid var(--ground)}}
+  .info{{overflow:hidden}}
+  @media (max-width:520px){{.portrait{{width:110px;margin:16px 14px 8px 0}}}}
   .sub{{font-size:19px;color:var(--ink-soft);margin:0 0 18px}}
   .info{{margin:0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px}}
   .info p{{margin:2px 0}}
-  nav{{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}}
+  nav{{clear:both;position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}}
   nav a{{flex:0 0 auto;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--ink-soft)}}
   nav a b{{color:var(--accent);font-weight:700}}
-  .bar{{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}}
+  .bar{{display:flex;justify-content:space-between;align-items:center;gap:12px}}
   .lang{{display:flex;gap:4px}}
   .lang button{{font:inherit;font-size:14px;font-weight:500;background:none;border:1px solid var(--line);color:var(--ink-soft);padding:4px 12px;border-radius:4px;cursor:pointer}}
   .lang button[aria-pressed="true"]{{background:var(--espresso);border-color:var(--espresso);color:var(--paper)}}
@@ -210,7 +211,7 @@ page = f'''<!DOCTYPE html>
 <body>
 <div class="wrap">
   <div class="bar">
-    <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="160" height="247"><span>Mose Hayward</span></div>
+    <div class="me">{U('brand')}</div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="es" aria-pressed="false">ES</button>
@@ -218,6 +219,7 @@ page = f'''<!DOCTYPE html>
     </div>
   </div>
 
+  <img class="portrait" src="images/mose.jpg" alt="Mose Hayward" width="160" height="247">
   <h1>{U('h1')}</h1>
   <p class="sub">{U('sub')}</p>
 
