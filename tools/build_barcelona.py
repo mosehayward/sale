@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds barcelona/index.html and barcelona/images/ from tools/barcelona_items.py.
-Usage: python3 tools/build_barcelona.py /path/to/source/photos
+Usage: python3 tools/build_barcelona.py /path/to/photos [/more/photos ...]
+Items with review=True get a yellow highlight (for Mose to check); remove the flag once approved.
 Photos are auto-rotated, resized to 1600 px and stripped of EXIF (including GPS)."""
 import html, os, sys, shutil
 from PIL import Image, ImageOps
@@ -11,13 +12,16 @@ from barcelona_items import SECTIONS, ITEMS, BUNDLES, UPDATED  # noqa: E402
 
 OUT = os.path.join(ROOT, "barcelona")
 IMG = os.path.join(OUT, "images")
-src_dir = sys.argv[1] if len(sys.argv) > 1 else None
+src_dirs = sys.argv[1:]
+src_dir = bool(src_dirs)
 e = html.escape
 
 def find_src(stem):
-    for f in os.listdir(src_dir):
-        if f.startswith("PXL_") and stem in f:
-            return os.path.join(src_dir, f)
+    hits = [os.path.join(d, f) for d in src_dirs for f in os.listdir(d) if f.startswith("PXL_") and (f[4:].startswith(stem) or f[13:].startswith(stem))]
+    if len(hits) > 1:
+        raise SystemExit(f"photo {stem} is ambiguous: {hits}")
+    if hits:
+        return hits[0]
     raise SystemExit(f"photo {stem} not found")
 
 def image_for(item_id, n, stem):
@@ -47,7 +51,7 @@ def article(it):
     facts = it["facts"]
     parts = "".join(f'<div class="part"><h4>{e(p["title"])}</h4><p>{e(p["text"])}</p>{dl(p.get("facts", []))}</div>' for p in it.get("parts", []))
     return f'''
-  <article class="item{' sold' if sold else ''}" id="{it['id']}">
+  <article class="item{' sold' if sold else ''}{' review' if it.get('review') else ''}" id="{it['id']}">
     <div class="gallery">{''.join(imgs)}</div>
     {hint}
     <div class="top">
@@ -111,6 +115,7 @@ page = f'''<!DOCTYPE html>
   .item{{margin-top:40px;padding-top:32px;border-top:3px double var(--line)}}
   h2+.item,h2+.bundle{{border-top:0;padding-top:0}}
   .bundle+.item{{border-top:0;padding-top:0}}
+  .item.review{{background:#FFF27A;margin-left:-14px;margin-right:-14px;padding:24px 14px 14px;border-radius:4px}}
   .part{{margin-top:18px;padding-left:14px;border-left:3px solid var(--ground)}}
   h4{{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:19px;margin:0}}
   .part p{{margin:4px 0}}
