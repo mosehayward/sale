@@ -10,6 +10,11 @@
 <meta property="og:title" content="For sale in Barcelona: stereo, home gym, coffee gear and more">
 <meta property="og:description" content="50+ items, pickup in El Born. English, español, català.">
 <meta property="og:image" content="https://sale.mosehayward.com/barcelona/images/share.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://sale.mosehayward.com/barcelona/">
+<link rel="alternate" hreflang="en" href="https://sale.mosehayward.com/barcelona/">
+<link rel="alternate" hreflang="es" href="https://sale.mosehayward.com/barcelona/es/">
+<link rel="alternate" hreflang="ca" href="https://sale.mosehayward.com/barcelona/ca/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -809,7 +814,7 @@
 </div>
 <script>
 (function(){
-  var html=document.documentElement, btns=document.querySelectorAll('.lang button');
+  var page='en', html=document.documentElement, btns=document.querySelectorAll('.lang button');
   var titles={en:'For sale in Barcelona – Mose Hayward',es:'En venta en Barcelona – Mose Hayward',ca:'En venda a Barcelona – Mose Hayward'};
   function set(l){
     html.lang=l; document.title=titles[l];
@@ -820,7 +825,8 @@
   var q=new URLSearchParams(location.search).get('lang');
   var nav=(navigator.language||'').toLowerCase();
   var guess=nav.indexOf('ca')===0?'ca':nav.indexOf('es')===0?'es':'en';
-  set(titles[q]?q:(titles[saved]?saved:guess));
+  // /barcelona/es/ and /barcelona/ca/ always open in their language; the main page remembers the visitor's choice
+  set(titles[q]?q:(page!=='en'?page:(titles[saved]?saved:guess)));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
 
   document.querySelectorAll('.gwrap').forEach(function(w){

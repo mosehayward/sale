@@ -63,7 +63,7 @@ def U(key, **kw):
     """UI string (may contain HTML) -> three language spans."""
     return "".join(f'<span lang="{l}">{v.format(**kw)}</span>' for l, v in zip(LANGS, UI[key]))
 
-used_images = {"mose.jpg", "share.jpg"}
+used_images = {"mose.jpg"}
 
 def article(it):
     sold = it.get("sold")
@@ -121,17 +121,22 @@ for sid, label in SECTIONS:
     body.append("\n  </section>")
 
 page = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="__LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For sale in Barcelona – Mose Hayward</title>
 <meta name="description" content="Stereo system, PowerBlock dumbbells, sous vide, kitchen gear, leather bags and more. Pickup in El Born / Sant Pere, Barcelona.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sale.mosehayward.com/barcelona/">
-<meta property="og:title" content="For sale in Barcelona: stereo, home gym, coffee gear and more">
-<meta property="og:description" content="50+ items, pickup in El Born. English, español, català.">
-<meta property="og:image" content="https://sale.mosehayward.com/barcelona/images/share.jpg">
+<meta property="og:url" content="__URL__">
+<meta property="og:title" content="__OGTITLE__">
+<meta property="og:description" content="__OGDESC__">
+<meta property="og:image" content="https://sale.mosehayward.com/barcelona/images/__OGIMG__">
+<meta property="og:locale" content="__LOCALE__">
+<link rel="canonical" href="__URL__">
+<link rel="alternate" hreflang="en" href="https://sale.mosehayward.com/barcelona/">
+<link rel="alternate" hreflang="es" href="https://sale.mosehayward.com/barcelona/es/">
+<link rel="alternate" hreflang="ca" href="https://sale.mosehayward.com/barcelona/ca/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -235,7 +240,7 @@ page = f'''<!DOCTYPE html>
 </div>
 <script>
 (function(){{
-  var html=document.documentElement, btns=document.querySelectorAll('.lang button');
+  var page='__LANG__', html=document.documentElement, btns=document.querySelectorAll('.lang button');
   var titles={{en:{UI['title'][0]!r},es:{UI['title'][1]!r},ca:{UI['title'][2]!r}}};
   function set(l){{
     html.lang=l; document.title=titles[l];
@@ -246,7 +251,8 @@ page = f'''<!DOCTYPE html>
   var q=new URLSearchParams(location.search).get('lang');
   var nav=(navigator.language||'').toLowerCase();
   var guess=nav.indexOf('ca')===0?'ca':nav.indexOf('es')===0?'es':'en';
-  set(titles[q]?q:(titles[saved]?saved:guess));
+  // /barcelona/es/ and /barcelona/ca/ always open in their language; the main page remembers the visitor's choice
+  set(titles[q]?q:(page!=='en'?page:(titles[saved]?saved:guess)));
   btns.forEach(function(b){{b.addEventListener('click',function(){{set(b.dataset.set)}})}});
 
   document.querySelectorAll('.gwrap').forEach(function(w){{
@@ -268,8 +274,29 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-with open(os.path.join(OUT, "index.html"), "w") as f:
-    f.write(page)
+BASE = "https://sale.mosehayward.com/barcelona/"
+VARIANTS = {
+    "en": ("", "en_US", "share.jpg",
+           "For sale in Barcelona: stereo, home gym, coffee gear and more",
+           "50+ items, pickup in El Born. English, español, català."),
+    "es": ("es/", "es_ES", "share-es.jpg",
+           "En venta en Barcelona: equipo de sonido, gimnasio en casa, café y más",
+           "Más de 50 cosas, recogida en El Born. English, español, català."),
+    "ca": ("ca/", "ca_ES", "share-ca.jpg",
+           "En venda a Barcelona: equip de so, gimnàs a casa, cafè i més",
+           "Més de 50 coses, recollida al Born. English, español, català."),
+}
+for lang, (sub, locale, ogimg, ogt, ogd) in VARIANTS.items():
+    used_images.add(ogimg)
+    out = (page.replace("__LANG__", lang).replace("__URL__", BASE + sub).replace("__LOCALE__", locale)
+               .replace("__OGIMG__", ogimg).replace("__OGTITLE__", e(ogt)).replace("__OGDESC__", e(ogd))
+               .replace("<title>" + UI["title"][0], "<title>" + UI["title"][LANGS.index(lang)]))
+    if sub:
+        out = (out.replace('src="images/', 'src="../images/').replace('href="images/', 'href="../images/')
+                  .replace('href="../lisbon/"', 'href="../../lisbon/"'))
+        os.makedirs(os.path.join(OUT, sub), exist_ok=True)
+    with open(os.path.join(OUT, sub, "index.html"), "w") as f:
+        f.write(out)
 for f in os.listdir(IMG):
     if f not in used_images:
         os.remove(os.path.join(IMG, f))
