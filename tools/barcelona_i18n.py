@@ -15,7 +15,10 @@ UI = {
           "Efectivo o Bizum al recoger. Salvo que se indique lo contrario, todo está en excelente estado y funciona como nuevo.",
           "Efectiu o Bizum en recollir-ho. Si no s'indica el contrari, tot està en excel·lent estat i funciona com nou."),
   "contact": ("Contact:", "Contacto:", "Contacte:"),
-  "callwa": ("call or", "llamada o", "trucada o"),
+  "phone": ("phone only, no WhatsApp", "solo llamadas, sin WhatsApp", "només trucades, sense WhatsApp"),
+  "prices": ("Some prices are flexible and those items will go to the best offer; others are firm.",
+             "Algunos precios son flexibles y esas cosas se irán a la mejor oferta; otros son fijos.",
+             "Alguns preus són flexibles i aquestes coses aniran a la millor oferta; d'altres són fixos."),
   "available": ("Available", "Disponible", "Disponible"),
   "sold": ("Sold", "Vendido", "Venut"),
   "tap": ("Tap to enlarge", "Toca para ampliar", "Toca per ampliar"),
@@ -38,10 +41,10 @@ T = {
   "Kitchen & coffee": ("Cocina y café", "Cuina i cafè"),
   "Bags & leather": ("Bolsas y piel", "Bosses i pell"),
   "Home & leisure": ("Hogar y ocio", "Llar i lleure"),
-  "Books": ("Libros", "Llibres"),
-  "Various books in Serbian, Catalan and Spanish: the ones pictured plus a few more. All free.":
-    ("Varios libros en serbio, catalán y castellano: los de la foto y algunos más. Todos gratis.",
-     "Diversos llibres en serbi, català i castellà: els de la foto i uns quants més. Tots gratis."),
+  "Free stuff": ("Cosas gratis", "Coses gratis"),
+  "Everything here is free. There is also a bunch of free clothes, towels, cables and other stuff: photos to come.":
+    ("Todo lo de aquí es gratis. También hay un montón de ropa, toallas, cables y otras cosas gratis: pronto subiré fotos.",
+     "Tot el que hi ha aquí és gratis. També hi ha un munt de roba, tovalloles, cables i altres coses gratis: aviat penjaré fotos."),
 
   # common fact labels and values
   "New price": ("Precio nuevo", "Preu nou"),
@@ -279,17 +282,17 @@ T = {
   "Juggling clubs (set of 3)": ("Mazas de malabares (juego de 3)", "Maces de malabars (joc de 3)"),
   "Three full-size clubs in green, blue and red.": ("Tres mazas de tamaño completo en verde, azul y rojo.", "Tres maces de mida completa en verd, blau i vermell."),
   "Bike lights: Light & Motion Urban 350 + red tail light (set)": ("Luces de bici: Light & Motion Urban 350 + luz trasera roja (juego)", "Llums de bici: Light & Motion Urban 350 + llum posterior vermell (joc)"),
-  "Extremely bright USB-rechargeable front light with handlebar mount, plus a red rear light with a rubber strap. The Urban 350 won OutdoorGearLab's Best Buy award for its bright, wide beam.":
-    ("Luz delantera potentísima recargable por USB, con soporte para manillar, y una luz trasera roja con cinta de goma. La Urban 350 ganó el premio Best Buy de OutdoorGearLab por su haz luminoso y amplio.",
-     "Llum davanter potentíssim recarregable per USB, amb suport per al manillar, i un llum posterior vermell amb cinta de goma. L'Urban 350 va guanyar el premi Best Buy d'OutdoorGearLab pel seu feix lluminós i ampli."),
+  "Extremely bright USB-rechargeable front light with handlebar mount, plus a red rear light with a rubber strap. The Urban 350 was formerly a Wirecutter recommendation and won OutdoorGearLab's Best Buy award for its bright, wide beam.":
+    ("Luz delantera potentísima recargable por USB, con soporte para manillar, y una luz trasera roja con cinta de goma. La Urban 350 fue en su día una recomendación de Wirecutter y ganó el premio Best Buy de OutdoorGearLab por su haz luminoso y amplio.",
+     "Llum davanter potentíssim recarregable per USB, amb suport per al manillar, i un llum posterior vermell amb cinta de goma. L'Urban 350 va ser una recomanació de Wirecutter i va guanyar el premi Best Buy d'OutdoorGearLab pel seu feix lluminós i ampli."),
   "Foot pump with pressure gauge": ("Bomba de pie con manómetro", "Bomba de peu amb manòmetre"),
   "Twin-cylinder foot pump with a gauge, for bike tyres, balls and air mattresses.": ("Bomba de pie de doble cilindro con manómetro, para ruedas de bici, balones y colchones hinchables.", "Bomba de peu de doble cilindre amb manòmetre, per a rodes de bici, pilotes i matalassos inflables."),
 
   # books
-  "Language learning and Catalan books": ("Libros para aprender idiomas y libros en catalán", "Llibres per aprendre idiomes i llibres en català"),
-  "Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini dictionary, a Turkish–French dictionary (Fono), El Petit Príncep and Història d'un piano by Ramon Gener in Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker & Glass (cocktails).":
-    ("Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionario español–ruso, un diccionario turco–francés (Fono), El Petit Príncep e Història d'un piano de Ramon Gener en catalán, Pagesos de ciutat, un título en portugués y Jigger, Beaker & Glass (cócteles).",
-     "Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionari espanyol–rus, un diccionari turc–francès (Fono), El Petit Príncep i Història d'un piano de Ramon Gener, Pagesos de ciutat, un títol en portuguès i Jigger, Beaker & Glass (còctels)."),
+  "Books in Serbian, Catalan, Spanish and more": ("Libros en serbio, catalán, castellano y más", "Llibres en serbi, català, castellà i més"),
+  "Various books in Serbian, Catalan and Spanish: the ones pictured plus a few more. Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini dictionary, a Turkish–French dictionary (Fono), El Petit Príncep and Història d'un piano by Ramon Gener in Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker & Glass (cocktails).":
+    ("Varios libros en serbio, catalán y castellano: los de la foto y algunos más. Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionario español–ruso, un diccionario turco–francés (Fono), El Petit Príncep e Història d'un piano de Ramon Gener en catalán, Pagesos de ciutat, un título en portugués y Jigger, Beaker & Glass (cócteles).",
+     "Diversos llibres en serbi, català i castellà: els de la foto i uns quants més. Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionari espanyol–rus, un diccionari turc–francès (Fono), El Petit Príncep i Història d'un piano de Ramon Gener, Pagesos de ciutat, un títol en portuguès i Jigger, Beaker & Glass (còctels)."),
 
   # bundles
   "Home gym bundle: €360": ("Pack de gimnasio en casa: 360 €", "Pack de gimnàs a casa: 360 €"),

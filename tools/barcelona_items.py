@@ -11,10 +11,11 @@ SECTIONS = [('stereo', 'Stereo system'),
  ('kitchen', 'Kitchen & coffee'),
  ('bags', 'Bags & leather'),
  ('home', 'Home & leisure'),
- ('books', 'Books')]
+ ('free', 'Free stuff')]
 
 # Optional intro line under a section heading.
-SECTION_NOTES = {'books': 'Various books in Serbian, Catalan and Spanish: the ones pictured plus a few more. All free.'}
+SECTION_NOTES = {'free': 'Everything here is free. There is also a bunch of free clothes, towels, cables and other stuff: '
+         'photos to come.'}
 
 ITEMS = [{'id': 'stereo',
   'section': 'stereo',
@@ -125,7 +126,7 @@ ITEMS = [{'id': 'stereo',
  {'id': 'boompole',
   'section': 'sound',
   'tier': 'go',
-  'price': '€45',
+  'price': '€29',
   'title': 'Professional boom mic pole',
   'photos': [('20261205_171419', 'Telescopic boom mic pole with mic holder')],
   'text': 'Professional-grade telescopic boom pole for recording sound on film shoots, interviews and '
@@ -555,7 +556,8 @@ ITEMS = [{'id': 'stereo',
   'photos': [('20261205_170309', 'Light & Motion Urban 350 front light'),
              ('20261205_170300', 'Red rear bike light')],
   'text': 'Extremely bright USB-rechargeable front light with handlebar mount, plus a red rear light with a '
-          "rubber strap. The Urban 350 won OutdoorGearLab's Best Buy award for its bright, wide beam.",
+          "rubber strap. The Urban 350 was formerly a Wirecutter recommendation and won OutdoorGearLab's "
+          'Best Buy award for its bright, wide beam.',
   'facts': []},
  {'id': 'pump',
   'section': 'home',
@@ -566,14 +568,15 @@ ITEMS = [{'id': 'stereo',
   'text': 'Twin-cylinder foot pump with a gauge, for bike tyres, balls and air mattresses.',
   'facts': []},
  {'id': 'books',
-  'section': 'books',
+  'section': 'free',
   'tier': 'go',
   'price': 'Free',
-  'title': 'Language learning and Catalan books',
+  'title': 'Books in Serbian, Catalan, Spanish and more',
   'photos': [('080250', 'Stack of language and Catalan books'), ('080221', 'Stack of books, another angle')],
-  'text': 'Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini '
-          "dictionary, a Turkish–French dictionary (Fono), El Petit Príncep and Història d'un piano by Ramon "
-          'Gener in Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker & Glass (cocktails).',
+  'text': 'Various books in Serbian, Catalan and Spanish: the ones pictured plus a few more. Teach Yourself '
+          'Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini dictionary, a '
+          "Turkish–French dictionary (Fono), El Petit Príncep and Història d'un piano by Ramon Gener in "
+          'Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker & Glass (cocktails).',
   'facts': []}]
 
 # Bundle boxes, shown right before/after the item named.

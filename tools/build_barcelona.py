@@ -210,7 +210,8 @@ page = f'''<!DOCTYPE html>
   <div class="info">
     <p>{U('pickup')}</p>
     <p>{U('pay')}</p>
-    <p>{U('contact')} <a href="tel:+34643875410">+34 643 875 410</a> ({U('callwa')} <a href="https://wa.me/34643875410">WhatsApp</a>) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
+    <p>{U('prices')}</p>
+    <p>{U('contact')} <a href="tel:+34643875410">+34 643 875 410</a> ({U('phone')}) · WhatsApp <a href="https://wa.me/13197750646">+1 319 775 0646</a> · <a href="mailto:m+stuff@mosehayward.com">m+stuff@mosehayward.com</a></p>
   </div>
 
   <nav aria-label="Sections">{''.join(nav)}</nav>
