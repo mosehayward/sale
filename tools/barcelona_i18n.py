@@ -5,9 +5,9 @@
 UI = {
   "title": ("For sale in Barcelona – Mose Hayward", "En venta en Barcelona – Mose Hayward", "En venda a Barcelona – Mose Hayward"),
   "h1": ("For sale in Barcelona", "En venta en Barcelona", "En venda a Barcelona"),
-  "sub": ("I'm selling my flat and moving, so lots of good things need new homes.",
-          "Vendo mi piso y me mudo, así que muchas cosas buenas buscan nuevo hogar.",
-          "Venc el pis i em mudo, així que moltes coses bones busquen casa nova."),
+  "sub": ("Moving sale! Take these tear-soaked treasures off my hands as I leave my dear Barcelona flat behind.",
+          "¡Venta por mudanza! Llévate estos tesoros empapados en lágrimas mientras dejo atrás mi querido piso de Barcelona.",
+          "Venda per mudança! Emporta't aquests tresors amarats de llàgrimes mentre deixo enrere el meu estimat pis de Barcelona."),
   "pickup": ("<strong>Pickup only</strong> on Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). 5th floor, no lift: bring a friend for the heavy things.",
              "<strong>Solo recogida en mano</strong> en el Carrer Carders, Sant Pere / Santa Caterina, El Born (Ciutat Vella). Quinto piso sin ascensor: ven con alguien para las cosas pesadas.",
              "<strong>Només recollida en mà</strong> al carrer Carders, Sant Pere / Santa Caterina, el Born (Ciutat Vella). Cinquè pis sense ascensor: vine amb algú per a les coses pesades."),
