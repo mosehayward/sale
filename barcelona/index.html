@@ -27,15 +27,16 @@
   h1{font-size:40px;margin:26px 0 10px}
   h2{font-size:30px;margin:56px 0 0;padding-bottom:8px;border-bottom:2px solid var(--accent)}
   h3{font-size:23px}
-  .me{display:flex;align-items:center;gap:12px;font-family:"Young Serif",Georgia,serif;font-size:18px}
-  .me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--ground)}
+  .me{display:flex;align-items:flex-end;gap:12px;font-family:"Young Serif",Georgia,serif;font-size:18px}
+  .me img{display:block;width:160px;height:auto;border-radius:6px;border:2px solid var(--ground)}
+  @media (max-width:520px){.me img{width:120px}}
   .sub{font-size:19px;color:var(--ink-soft);margin:0 0 18px}
   .info{margin:0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px}
   .info p{margin:2px 0}
   nav{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
   nav a{flex:0 0 auto;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--ink-soft)}
   nav a b{color:var(--accent);font-weight:700}
-  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .lang{display:flex;gap:4px}
   .lang button{font:inherit;font-size:14px;font-weight:500;background:none;border:1px solid var(--line);color:var(--ink-soft);padding:4px 12px;border-radius:4px;cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--paper)}
@@ -82,7 +83,7 @@
 <body>
 <div class="wrap">
   <div class="bar">
-    <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="64" height="64"><span>Mose Hayward</span></div>
+    <div class="me"><img src="images/mose.jpg" alt="Mose Hayward" width="160" height="247"><span>Mose Hayward</span></div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="es" aria-pressed="false">ES</button>
@@ -591,11 +592,11 @@
     <div class="hint more"><span lang="en">3 photos: swipe sideways or use the arrows</span><span lang="es">3 fotos: desliza hacia el lado o usa las flechas</span><span lang="ca">3 fotos: llisca cap al costat o fes servir les fletxes</span></div>
     <div class="top">
       <h3><span lang="en">Black leather motorcycle jacket with patches</span><span lang="es">Chaqueta de moto de cuero negro con parches</span><span lang="ca">Jaqueta de moto de cuiro negre amb pedaços</span></h3>
-      <div class="price"><span lang="en">€60</span><span lang="es">60 €</span><span lang="ca">60 €</span></div>
+      <div class="price"><span lang="en">€26</span><span lang="es">26 €</span><span lang="ca">26 €</span></div>
     </div>
     <span class="status"><span lang="en">Available</span><span lang="es">Disponible</span><span lang="ca">Disponible</span></span>
-    <p><span lang="en">Heavy black leather jacket covered in embroidered road-trip and motorcycle patches, including a big Minnesota patch on the back.</span><span lang="es">Chaqueta gruesa de cuero negro llena de parches bordados de viajes por carretera y de motos, con un gran parche de Minnesota en la espalda.</span><span lang="ca">Jaqueta gruixuda de cuiro negre plena de pedaços brodats de viatges per carretera i de motos, amb un gran pedaç de Minnesota a l&#x27;esquena.</span></p>
-    <dl><dt><span lang="en">Size</span><span lang="es">Talla</span><span lang="ca">Talla</span></dt><dd><span lang="en">TBC</span><span lang="es">por confirmar</span><span lang="ca">per confirmar</span></dd></dl>
+    <p><span lang="en">Heavy black leather jacket covered in embroidered road-trip and motorcycle patches, including a big Minnesota patch on the back. Some seams in the lining have come loose and need repairing.</span><span lang="es">Chaqueta gruesa de cuero negro llena de parches bordados de viajes por carretera y de motos, con un gran parche de Minnesota en la espalda. Algunas costuras del forro se han soltado y hay que arreglarlas.</span><span lang="ca">Jaqueta gruixuda de cuiro negre plena de pedaços brodats de viatges per carretera i de motos, amb un gran pedaç de Minnesota a l&#x27;esquena. Algunes costures del folre s&#x27;han descosit i cal arreglar-les.</span></p>
+    <dl><dt><span lang="en">Size</span><span lang="es">Talla</span><span lang="ca">Talla</span></dt><dd><span lang="en">TBC</span><span lang="es">por confirmar</span><span lang="ca">per confirmar</span></dd><dt><span lang="en">Condition</span><span lang="es">Estado</span><span lang="ca">Estat</span></dt><dd><span lang="en">Loose lining seams need repairing</span><span lang="es">Costuras del forro sueltas, hay que arreglarlas</span><span lang="ca">Costures del folre descosides, cal arreglar-les</span></dd></dl>
     
   </article>
   <article class="item" id="skooba">

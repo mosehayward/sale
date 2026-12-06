@@ -252,7 +252,10 @@ T = {
   "Dark leather padfolio": ("Portafolios de piel oscura", "Portafolis de pell fosca"),
   "Distressed brown leather folio for an A4 notepad, with card slots and a pen loop.": ("Portafolios de piel marrón envejecida para un bloc A4, con ranuras para tarjetas y presilla para bolígrafo.", "Portafolis de pell marró envellida per a un bloc A4, amb ranures per a targetes i passador per al bolígraf."),
   "Black leather motorcycle jacket with patches": ("Chaqueta de moto de cuero negro con parches", "Jaqueta de moto de cuiro negre amb pedaços"),
-  "Heavy black leather jacket covered in embroidered road-trip and motorcycle patches, including a big Minnesota patch on the back.": ("Chaqueta gruesa de cuero negro llena de parches bordados de viajes por carretera y de motos, con un gran parche de Minnesota en la espalda.", "Jaqueta gruixuda de cuiro negre plena de pedaços brodats de viatges per carretera i de motos, amb un gran pedaç de Minnesota a l'esquena."),
+  "Heavy black leather jacket covered in embroidered road-trip and motorcycle patches, including a big Minnesota patch on the back. Some seams in the lining have come loose and need repairing.":
+    ("Chaqueta gruesa de cuero negro llena de parches bordados de viajes por carretera y de motos, con un gran parche de Minnesota en la espalda. Algunas costuras del forro se han soltado y hay que arreglarlas.",
+     "Jaqueta gruixuda de cuiro negre plena de pedaços brodats de viatges per carretera i de motos, amb un gran pedaç de Minnesota a l'esquena. Algunes costures del folre s'han descosit i cal arreglar-les."),
+  "Loose lining seams need repairing": ("Costuras del forro sueltas, hay que arreglarlas", "Costures del folre descosides, cal arreglar-les"),
   "Skooba cable and gadget organiser": ("Organizador Skooba para cables y accesorios", "Organitzador Skooba per a cables i accessoris"),
   "Padded zip case with elastic loops and mesh pockets that keeps chargers, cables and adapters in order.": ("Estuche acolchado con cremallera, gomas elásticas y bolsillos de malla para tener ordenados cargadores, cables y adaptadores.", "Estoig encoixinat amb cremallera, gomes elàstiques i butxaques de malla per tenir endreçats carregadors, cables i adaptadors."),
 
