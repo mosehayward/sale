@@ -63,7 +63,7 @@ def U(key, **kw):
     """UI string (may contain HTML) -> three language spans."""
     return "".join(f'<span lang="{l}">{v.format(**kw)}</span>' for l, v in zip(LANGS, UI[key]))
 
-used_images = {"mose.jpg"}
+used_images = {"mose.jpg", "share.jpg"}
 
 def article(it):
     sold = it.get("sold")
@@ -127,6 +127,14 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For sale in Barcelona – Mose Hayward</title>
 <meta name="description" content="Stereo system, PowerBlock dumbbells, sous vide, kitchen gear, leather bags and more. Pickup in El Born / Sant Pere, Barcelona.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sale.mosehayward.com/barcelona/">
+<meta property="og:title" content="For sale in Barcelona: stereo, home gym, coffee gear and more">
+<meta property="og:description" content="50+ items, pickup in El Born. English, español, català.">
+<meta property="og:image" content="https://sale.mosehayward.com/barcelona/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
