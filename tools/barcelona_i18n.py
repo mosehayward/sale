@@ -24,9 +24,9 @@ UI = {
   "sold": ("Sold", "Vendido", "Venut"),
   "tap": ("Tap to enlarge", "Toca para ampliar", "Toca per ampliar"),
   "photos": ("{n} photos: swipe sideways or use the arrows", "{n} fotos: desliza hacia el lado o usa las flechas", "{n} fotos: llisca cap al costat o fes servir les fletxes"),
-  "updated": ("Last updated 6 December 2026. If an item is listed as available, it's still available.",
-              "Última actualización: 6 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.",
-              "Darrera actualització: 6 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és."),
+  "updated": ("Last updated 7 December 2026. If an item is listed as available, it's still available.",
+              "Última actualización: 7 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.",
+              "Darrera actualització: 7 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és."),
   "lisbon": ('Also selling in Lisbon: <a href="../lisbon/">see what\'s there</a>.',
              'También vendo cosas en Lisboa: <a href="../lisbon/">échales un vistazo</a>.',
              'També venc coses a Lisboa: <a href="../lisbon/">fes-hi un cop d\'ull</a>.'),
@@ -43,9 +43,9 @@ T = {
   "Bags & leather": ("Bolsas y piel", "Bosses i pell"),
   "Home & leisure": ("Hogar y ocio", "Llar i lleure"),
   "Free stuff": ("Cosas gratis", "Coses gratis"),
-  "Everything here is free. There is also a bunch of free clothes, towels, cables and other stuff: photos to come.":
-    ("Todo lo de aquí es gratis. También hay un montón de ropa, toallas, cables y otras cosas gratis: pronto subiré fotos.",
-     "Tot el que hi ha aquí és gratis. També hi ha un munt de roba, tovalloles, cables i altres coses gratis: aviat penjaré fotos."),
+  "Everything here is free: come and pick it up. There is also a bunch more free clothes, towels, cables and other stuff not photographed yet, so ask.":
+    ("Todo lo de aquí es gratis: ven a recogerlo. También hay un montón más de ropa, toallas, cables y otras cosas gratis que aún no he fotografiado, así que pregunta.",
+     "Tot el que hi ha aquí és gratis: vine a recollir-ho. També hi ha un munt més de roba, tovalloles, cables i altres coses gratis que encara no he fotografiat, així que pregunta."),
 
   # common fact labels and values
   "New price": ("Precio nuevo", "Preu nou"),
@@ -297,6 +297,88 @@ T = {
   "Various books in Serbian, Catalan and Spanish: the ones pictured plus a few more. Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, a Spanish–Russian mini dictionary, a Turkish–French dictionary (Fono), El Petit Príncep and Història d'un piano by Ramon Gener in Catalan, Pagesos de ciutat, a Portuguese title, and Jigger, Beaker & Glass (cocktails).":
     ("Varios libros en serbio, catalán y castellano: los de la foto y algunos más. Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionario español–ruso, un diccionario turco–francés (Fono), El Petit Príncep e Història d'un piano de Ramon Gener en catalán, Pagesos de ciutat, un título en portugués y Jigger, Beaker & Glass (cócteles).",
      "Diversos llibres en serbi, català i castellà: els de la foto i uns quants més. Teach Yourself Ukrainian, Serbian for Foreigners, Učimo srpski 2, un minidiccionari espanyol–rus, un diccionari turc–francès (Fono), El Petit Príncep i Història d'un piano de Ramon Gener, Pagesos de ciutat, un títol en portuguès i Jigger, Beaker & Glass (còctels)."),
+
+  # added 7 Dec
+  'Orbegozo convector heater': ('Calefactor convector Orbegozo', 'Calefactor convector Orbegozo'),
+  'Freestanding electric convector heater, with its original box.':
+    ('Calefactor eléctrico convector de pie, con su caja original.',
+     'Calefactor elèctric convector de peu, amb la seva caixa original.'),
+  'Seagate external hard drive': ('Disco duro externo Seagate', 'Disc dur extern Seagate'),
+  'Desktop external hard drive on its stand, with power cable. Capacity to be confirmed.':
+    ('Disco duro externo de sobremesa con su base y cable de alimentación. Capacidad por confirmar.',
+     "Disc dur extern de sobretaula amb la seva base i cable d'alimentació. Capacitat per confirmar."),
+  'Catalan porró (glass wine carafe)': ('Porrón catalán (jarra de vino de cristal)', 'Porró català (gerra de vi de vidre)'),
+  'Traditional glass porró for sharing wine at the table, drunk straight from the spout.':
+    ('Porrón tradicional de cristal para compartir el vino en la mesa, que se bebe directamente del pitorro.',
+     'Porró tradicional de vidre per compartir el vi a taula, que es beu directament del galet.'),
+  'GIFPRO box fan': ('Ventilador de caja GIFPRO', 'Ventilador de caixa GIFPRO'),
+  'Slim box fan with speed dial and timer.':
+    ('Ventilador de caja plano con selector de velocidad y temporizador.',
+     'Ventilador de caixa pla amb selector de velocitat i temporitzador.'),
+  'White table fan': ('Ventilador de mesa blanco', 'Ventilador de taula blanc'),
+  'Classic white table fan.':
+    ('Ventilador de mesa blanco, de los de siempre.',
+     'Ventilador de taula blanc, dels de tota la vida.'),
+  'Black pedestal fan': ('Ventilador de pie negro', 'Ventilador de peu negre'),
+  'Black pedestal fan with a tilting head.':
+    ('Ventilador de pie negro con cabezal inclinable.',
+     'Ventilador de peu negre amb capçal inclinable.'),
+  'Ironing board': ('Tabla de planchar', 'Taula de planxar'),
+  'Ironing board with a metal mesh top (no cover).':
+    ('Tabla de planchar con superficie de rejilla metálica (sin funda).',
+     'Taula de planxar amb superfície de reixeta metàl·lica (sense funda).'),
+  'Terracotta plant pots and saucers': ('Macetas de terracota con platos', 'Test de terracota amb plats'),
+  'Big terracotta plant pots with saucers, for the balcony or terrace.':
+    ('Macetas grandes de terracota con sus platos, para el balcón o la terraza.',
+     'Testos grans de terracota amb els seus plats, per al balcó o la terrassa.'),
+  'Stainless steel garden lights (4)': ('Luces de jardín de acero inoxidable (4)', "Llums de jardí d'acer inoxidable (4)"),
+  'Four stainless steel garden stake lights with cable.':
+    ('Cuatro luces de jardín de acero inoxidable con pincho y cable.',
+     "Quatre llums de jardí d'acer inoxidable amb piqueta i cable."),
+  'Art prints': ('Láminas de arte', "Làmines d'art"),
+  'A stack of loose art prints of figure paintings. Nice to frame.':
+    ('Un montón de láminas sueltas con pinturas de figura. Bonitas para enmarcar.',
+     'Un munt de làmines soltes amb pintures de figura. Boniques per emmarcar.'),
+  'White mugs': ('Tazas blancas', 'Tasses blanques'),
+  'Plain white ceramic mugs.':
+    ('Tazas de cerámica blancas y sencillas.',
+     'Tasses de ceràmica blanques i senzilles.'),
+  'Box of cables and chargers': ('Caja de cables y cargadores', 'Caixa de cables i carregadors'),
+  'A whole box of network, USB and power cables and chargers, plus a white Belkin plug.':
+    ('Una caja entera de cables de red, USB y alimentación y cargadores, más un enchufe blanco de Belkin.',
+     'Una caixa sencera de cables de xarxa, USB i alimentació i carregadors, més un endoll blanc de Belkin.'),
+  'Pink seat cushion': ('Cojín rosa para silla', 'Coixí rosa per a cadira'),
+  'Pink quilted seat cushion.':
+    ('Cojín acolchado rosa para silla.',
+     'Coixí encoixinat rosa per a cadira.'),
+  'Tea lights and holders': ('Velas pequeñas y portavelas', 'Espelmes petites i portaespelmes'),
+  'A box of tea lights and small holders.':
+    ('Una caja de velas pequeñas y portavelas.',
+     "Una caixa d'espelmes petites i portaespelmes."),
+  'Water pitchers': ('Jarras de agua', "Gerres d'aigua"),
+  'Clear water pitchers, plus other odds and ends.':
+    ('Jarras de agua transparentes, más otras cosillas.',
+     "Gerres d'aigua transparents, més altres coses."),
+  'Table tennis paddles, balls and torches': ('Palas de ping-pong, pelotas y linternas', 'Pales de ping-pong, pilotes i llanternes'),
+  'Table tennis paddles with balls, and a couple of small torches, in a Dunlop bag.':
+    ('Palas de ping-pong con pelotas y un par de linternas pequeñas, en una bolsa Dunlop.',
+     'Pales de ping-pong amb pilotes i un parell de llanternes petites, en una bossa Dunlop.'),
+  'Free clothes': ('Ropa gratis', 'Roba gratis'),
+  "A pile of free clothes. Ask me about sizes and I'll send more photos.":
+    ('Un montón de ropa gratis. Pregúntame por las tallas y te mando más fotos.',
+     "Un munt de roba gratis. Pregunta'm per les talles i et passo més fotos."),
+  'Red enamelled pot with lid': ('Olla esmaltada roja con tapa', 'Olla esmaltada vermella amb tapa'),
+  'Red enamelled pot with a black lid and handle.':
+    ('Olla esmaltada roja con tapa y asa negras.',
+     'Olla esmaltada vermella amb tapa i nansa negres.'),
+  'Grey fabric storage boxes': ('Cajas de tela grises', 'Caixes de tela grises'),
+  'Grey fabric storage boxes, handy for shelves or wardrobes.':
+    ('Cajas de tela grises para almacenar, útiles para estanterías o armarios.',
+     'Caixes de tela grises per guardar coses, útils per a prestatgeries o armaris.'),
+  'Clear plastic storage boxes': ('Cajas de plástico transparentes', 'Caixes de plàstic transparents'),
+  'Stackable clear plastic storage boxes with lids and blue clips.':
+    ('Cajas de plástico transparentes y apilables, con tapa y cierres azules.',
+     'Caixes de plàstic transparents i apilables, amb tapa i tancaments blaus.'),
 
   # bundles
   "Home gym bundle: €360": ("Pack de gimnasio en casa: 360 €", "Pack de gimnàs a casa: 360 €"),
