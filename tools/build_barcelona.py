@@ -219,7 +219,7 @@ page = f'''<!DOCTYPE html>
     </div>
   </div>
 
-  <img class="portrait" src="images/mose.jpg" alt="Mose Hayward" width="160" height="247">
+  <img class="portrait" src="images/mose.jpg" alt="Mose Hayward" width="160" height="200">
   <h1>{U('h1')}</h1>
   <p class="sub">{U('sub')}</p>
 
