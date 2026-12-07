@@ -43,9 +43,9 @@ T = {
   "Bags & leather": ("Bolsas y piel", "Bosses i pell"),
   "Home & leisure": ("Hogar y ocio", "Llar i lleure"),
   "Free stuff": ("Cosas gratis", "Coses gratis"),
-  "Everything here is free: come and pick it up. There is also a bunch more free clothes, towels, cables and other stuff not photographed yet, so ask.":
-    ("Todo lo de aquí es gratis: ven a recogerlo. También hay un montón más de ropa, toallas, cables y otras cosas gratis que aún no he fotografiado, así que pregunta.",
-     "Tot el que hi ha aquí és gratis: vine a recollir-ho. També hi ha un munt més de roba, tovalloles, cables i altres coses gratis que encara no he fotografiat, així que pregunta."),
+  "Everything here is free: come and pick it up. There are also more free towels, cables and other stuff not photographed yet, so ask.":
+    ("Todo lo de aquí es gratis: ven a recogerlo. También hay más toallas, cables y otras cosas gratis que aún no he fotografiado, así que pregunta.",
+     "Tot el que hi ha aquí és gratis: vine a recollir-ho. També hi ha més tovalloles, cables i altres coses gratis que encara no he fotografiat, així que pregunta."),
 
   # common fact labels and values
   "New price": ("Precio nuevo", "Preu nou"),
@@ -324,9 +324,9 @@ T = {
     ('Ventilador de pie negro con cabezal inclinable.',
      'Ventilador de peu negre amb capçal inclinable.'),
   'Ironing board': ('Tabla de planchar', 'Taula de planxar'),
-  'Ironing board with a metal mesh top (no cover).':
-    ('Tabla de planchar con superficie de rejilla metálica (sin funda).',
-     'Taula de planxar amb superfície de reixeta metàl·lica (sense funda).'),
+  "Ironing board with a metal mesh top. A very tattered yellow and green cover is included, but you'd be better off replacing it.":
+    ('Tabla de planchar con superficie de rejilla metálica. Incluye una funda amarilla y verde muy raída, pero mejor cambiarla por otra.',
+     'Taula de planxar amb superfície de reixeta metàl·lica. Inclou una funda groga i verda molt espellifada, però val més canviar-la per una altra.'),
   'Terracotta plant pots and saucers': ('Macetas de terracota con platos', 'Test de terracota amb plats'),
   'Big terracotta plant pots with saucers, for the balcony or terrace.':
     ('Macetas grandes de terracota con sus platos, para el balcón o la terraza.',
@@ -335,50 +335,50 @@ T = {
   'Four stainless steel garden stake lights with cable.':
     ('Cuatro luces de jardín de acero inoxidable con pincho y cable.',
      "Quatre llums de jardí d'acer inoxidable amb piqueta i cable."),
-  'Art prints': ('Láminas de arte', "Làmines d'art"),
-  'A stack of loose art prints of figure paintings. Nice to frame.':
-    ('Un montón de láminas sueltas con pinturas de figura. Bonitas para enmarcar.',
-     'Un munt de làmines soltes amb pintures de figura. Boniques per emmarcar.'),
-  'White mugs': ('Tazas blancas', 'Tasses blanques'),
-  'Plain white ceramic mugs.':
-    ('Tazas de cerámica blancas y sencillas.',
-     'Tasses de ceràmica blanques i senzilles.'),
-  'Box of cables and chargers': ('Caja de cables y cargadores', 'Caixa de cables i carregadors'),
-  'A whole box of network, USB and power cables and chargers, plus a white Belkin plug.':
-    ('Una caja entera de cables de red, USB y alimentación y cargadores, más un enchufe blanco de Belkin.',
-     'Una caixa sencera de cables de xarxa, USB i alimentació i carregadors, més un endoll blanc de Belkin.'),
-  'Pink seat cushion': ('Cojín rosa para silla', 'Coixí rosa per a cadira'),
-  'Pink quilted seat cushion.':
-    ('Cojín acolchado rosa para silla.',
-     'Coixí encoixinat rosa per a cadira.'),
-  'Tea lights and holders': ('Velas pequeñas y portavelas', 'Espelmes petites i portaespelmes'),
-  'A box of tea lights and small holders.':
-    ('Una caja de velas pequeñas y portavelas.',
-     "Una caixa d'espelmes petites i portaespelmes."),
-  'Water pitchers': ('Jarras de agua', "Gerres d'aigua"),
-  'Clear water pitchers, plus other odds and ends.':
-    ('Jarras de agua transparentes, más otras cosillas.',
-     "Gerres d'aigua transparents, més altres coses."),
-  'Table tennis paddles, balls and torches': ('Palas de ping-pong, pelotas y linternas', 'Pales de ping-pong, pilotes i llanternes'),
-  'Table tennis paddles with balls, and a couple of small torches, in a Dunlop bag.':
-    ('Palas de ping-pong con pelotas y un par de linternas pequeñas, en una bolsa Dunlop.',
-     'Pales de ping-pong amb pilotes i un parell de llanternes petites, en una bossa Dunlop.'),
-  'Free clothes': ('Ropa gratis', 'Roba gratis'),
-  "A pile of free clothes. Ask me about sizes and I'll send more photos.":
-    ('Un montón de ropa gratis. Pregúntame por las tallas y te mando más fotos.',
-     "Un munt de roba gratis. Pregunta'm per les talles i et passo més fotos."),
+  'Art prints: mainly Alice Neel and Vermeer': ('Láminas de arte: sobre todo Alice Neel y Vermeer', "Làmines d'art: sobretot Alice Neel i Vermeer"),
+  'A stack of loose art prints, mainly Alice Neel and Vermeer.':
+    ('Un montón de láminas sueltas, sobre todo de Alice Neel y Vermeer.',
+     "Un munt de làmines soltes, sobretot d'Alice Neel i Vermeer."),
+  'White mugs, water glasses and kitchen bits': ('Tazas blancas, vasos de agua y cosas de cocina', "Tasses blanques, gots d'aigua i coses de cuina"),
+  'Plain white ceramic mugs, some water glasses and other miscellaneous kitchen things.':
+    ('Tazas de cerámica blancas y sencillas, algunos vasos de agua y otras cosas de cocina variadas.',
+     "Tasses de ceràmica blanques i senzilles, alguns gots d'aigua i altres coses de cuina diverses."),
+  'Box of cables, chargers and a Wi-Fi timer': ('Caja de cables, cargadores y un temporizador wifi', 'Caixa de cables, carregadors i un temporitzador wifi'),
+  'A whole box of network, USB and power cables and chargers. Also a USA-to-Europe (and back) power converter, and a Wi-Fi timer plug that lets you run an electric water heater or other appliance only during the cheap electricity hours.':
+    ('Una caja entera de cables de red, USB y alimentación, y cargadores. También un convertidor de corriente de EE. UU. a Europa (y viceversa) y un enchufe temporizador con wifi para usar un termo eléctrico u otro aparato solo en las horas de electricidad barata.',
+     "Una caixa sencera de cables de xarxa, USB i alimentació, i carregadors. També un convertidor de corrent dels EUA a Europa (i viceversa) i un endoll temporitzador amb wifi per fer servir un termo elèctric o un altre aparell només en les hores d'electricitat barata."),
+  'Pink seat cushion (well worn)': ('Cojín rosa para silla (muy usado)', 'Coixí rosa per a cadira (molt usat)'),
+  'Pink quilted seat cushion in poor shape but still works.':
+    ('Cojín acolchado rosa para silla, en mal estado pero que aún sirve.',
+     'Coixí encoixinat rosa per a cadira, en mal estat però que encara serveix.'),
+  'Tea lights (small candles) and holders': ('Velas pequeñas (tea lights) y portavelas', 'Espelmes petites (tea lights) i portaespelmes'),
+  'A box of tea lights, which are small candles, and small holders.':
+    ('Una caja de tea lights, es decir, velas pequeñas, y portavelas.',
+     'Una caixa de tea lights, és a dir, espelmes petites, i portaespelmes.'),
+  'Brita water filter pitchers and a smoke alarm': ('Jarras filtrantes Brita y una alarma de humos', 'Gerres filtrants Brita i una alarma de fums'),
+  'Clear Brita water filter pitchers, plus a smoke alarm.':
+    ('Jarras filtrantes Brita transparentes, más una alarma de humos.',
+     'Gerres filtrants Brita transparents, més una alarma de fums.'),
+  'Table tennis paddles, balls and a reading lamp': ('Palas de ping-pong, pelotas y una lámpara de lectura', 'Pales de ping-pong, pilotes i un llum de lectura'),
+  'Table tennis paddles with balls, and a reading lamp, in a Dunlop bag.':
+    ('Palas de ping-pong con pelotas, y una lámpara de lectura, en una bolsa Dunlop.',
+     'Pales de ping-pong amb pilotes, i un llum de lectura, en una bossa Dunlop.'),
+  'Double bed sheets': ('Sábanas para cama de matrimonio', 'Llençols per a llit de matrimoni'),
+  'Bed sheets for a double bed.':
+    ('Sábanas para cama de matrimonio.',
+     'Llençols per a llit de matrimoni.'),
+  'Mose-sized clothes, men or women': ('Ropa de talla Mose, de hombre o de mujer', "Roba de talla Mose, d'home o de dona"),
+  "A pile of free clothes in Mose size, men's or women's. No photo yet: ask and I'll send some.":
+    ('Un montón de ropa gratis de talla Mose, de hombre o de mujer. Aún no hay foto: pídemela y te la mando.',
+     "Un munt de roba gratis de talla Mose, d'home o de dona. Encara no hi ha foto: demana-me-la i te la passo."),
   'Red enamelled pot with lid': ('Olla esmaltada roja con tapa', 'Olla esmaltada vermella amb tapa'),
   'Red enamelled pot with a black lid and handle.':
     ('Olla esmaltada roja con tapa y asa negras.',
      'Olla esmaltada vermella amb tapa i nansa negres.'),
-  'Grey fabric storage boxes': ('Cajas de tela grises', 'Caixes de tela grises'),
-  'Grey fabric storage boxes, handy for shelves or wardrobes.':
-    ('Cajas de tela grises para almacenar, útiles para estanterías o armarios.',
-     'Caixes de tela grises per guardar coses, útils per a prestatgeries o armaris.'),
-  'Clear plastic storage boxes': ('Cajas de plástico transparentes', 'Caixes de plàstic transparents'),
-  'Stackable clear plastic storage boxes with lids and blue clips.':
-    ('Cajas de plástico transparentes y apilables, con tapa y cierres azules.',
-     'Caixes de plàstic transparents i apilables, amb tapa i tancaments blaus.'),
+  'Plastic storage boxes: grey, white and clear': ('Cajas de plástico: grises, blancas y transparentes', 'Caixes de plàstic: grises, blanques i transparents'),
+  'Stackable plastic storage boxes with lids, in grey, white and clear. Some have blue clips.':
+    ('Cajas de plástico apilables con tapa, grises, blancas y transparentes. Algunas con cierres azules.',
+     'Caixes de plàstic apilables amb tapa, grises, blanques i transparents. Algunes amb tancaments blaus.'),
 
   # bundles
   "Home gym bundle: €360": ("Pack de gimnasio en casa: 360 €", "Pack de gimnàs a casa: 360 €"),

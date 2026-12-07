@@ -74,7 +74,9 @@ def article(it):
         lazy = '' if it is ITEMS[0] else ' loading="lazy"'
         imgs.append(f'<a href="images/{name}" target="_blank"><img src="images/{name}" alt="{e(alt)}" width="{w}" height="{h}"{lazy}></a>')
     k = len(imgs)
-    if k > 1:
+    if k == 0:
+        gallery = hint = ''
+    elif k > 1:
         gallery = (f'<div class="gwrap"><div class="gallery">{"".join(imgs)}</div>'
                    f'<button type="button" class="gbtn gprev" aria-label="Previous photo" hidden>‹</button>'
                    f'<button type="button" class="gbtn gnext" aria-label="Next photo">›</button>'
