@@ -180,6 +180,15 @@ ITEMS = [{'id': 'stereo',
   'photos': [('111846', 'Suspension training straps hanging from a door anchor')],
   'text': 'TRX-style straps that turn any door into a full-body gym: rows, push-ups, lunges and more.',
   'facts': []},
+ {'id': 'rings',
+  'section': 'fitness',
+  'tier': 'go',
+  'price': '€15',
+  'title': 'Wooden gymnastics rings with adjustable straps',
+  'photos': [('rings', 'Pair of wooden gymnastics rings hanging from numbered black straps')],
+  'text': 'A pair of wooden rings with numbered, adjustable straps and cam buckles, for pull-ups, dips, rows '
+          'and core work. Hang them from a beam, a bar or a hook.',
+  'facts': []},
  {'id': 'mats',
   'section': 'fitness',
   'tier': 'go',
@@ -691,9 +700,9 @@ ITEMS = [{'id': 'stereo',
 BUNDLES = [{'before': 'powerblock',
   'title': 'Home gym bundle: €360',
   'text': 'Includes everything below in this section: PowerBlocks (with the free floor mats), adjustable '
-          'bench, dip belt, hip thrust belt, ab roller and suspension straps.'},
+          'bench, gymnastics rings, dip belt, hip thrust belt, ab roller and suspension straps.'},
  {'after': 'hario',
   'title': 'Coffee bundle: €55',
   'text': 'Gooseneck kettle, OXO cold brew maker and Hario cold brew pot.'}]
 
-UPDATED = "7 December 2026"
+UPDATED = "8 December 2026"
