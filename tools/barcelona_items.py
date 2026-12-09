@@ -233,11 +233,11 @@ ITEMS = [{'id': 'stereo',
  {'id': 'eureka',
   'section': 'kitchen',
   'tier': 'keep',
-  'price': '€237',
+  'price': '€195',
   'title': 'Eureka Mignon Zero espresso grinder (black)',
   'photos': [('20261205_165048', 'Eureka Mignon Zero grinder with dosing cup and manual')],
   'text': 'Single-dose, zero-retention espresso grinder from the Italian maker Eureka: weigh your beans, '
-          'grind, and almost nothing stays behind. Stepless adjustment, 65 mm flat burrs, quiet motor. Comes '
+          'grind, and almost nothing stays behind. Stepless adjustment, 55 mm flat burrs (the classic Zero; label on the base: Mod. SD), quiet motor. Comes '
           'with its dosing cup and the manual.',
   'facts': [('Bought', 'September 2024'), ('Paid', '€341')]},
  {'id': 'nanopresso',
