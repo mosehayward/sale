@@ -359,10 +359,13 @@ T = {
   'A box of tea lights, which are small candles, and small holders.':
     ('Una caja de tea lights, es decir, velas pequeñas, y portavelas.',
      'Una caixa de tea lights, és a dir, espelmes petites, i portaespelmes.'),
-  'Brita water filter pitchers and a smoke alarm': ('Jarras filtrantes Brita y una alarma de humos', 'Gerres filtrants Brita i una alarma de fums'),
-  'Clear Brita water filter pitchers, plus a smoke alarm.':
-    ('Jarras filtrantes Brita transparentes, más una alarma de humos.',
-     'Gerres filtrants Brita transparents, més una alarma de fums.'),
+  'Smoke alarm': ('Alarma de humos', 'Alarma de fums'),
+  'A smoke alarm. The Brita pitchers in the photo are gone.':
+    ('Una alarma de humos. Las jarras Brita de la foto ya no están.',
+     'Una alarma de fums. Les gerres Brita de la foto ja no hi són.'),
+  'Smoke alarm (the water pitchers next to it are gone)':
+    ('Alarma de humos (las jarras de al lado ya no están)',
+     'Alarma de fums (les gerres del costat ja no hi són)'),
   'Table tennis paddles, balls and a reading lamp': ('Palas de ping-pong, pelotas y una lámpara de lectura', 'Pales de ping-pong, pilotes i un llum de lectura'),
   'Table tennis paddles with balls, and a reading lamp, in a Dunlop bag.':
     ('Palas de ping-pong con pelotas, y una lámpara de lectura, en una bolsa Dunlop.',
