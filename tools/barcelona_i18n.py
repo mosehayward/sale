@@ -24,9 +24,9 @@ UI = {
   "sold": ("Sold", "Vendido", "Venut"),
   "tap": ("Tap to enlarge", "Toca para ampliar", "Toca per ampliar"),
   "photos": ("{n} photos: swipe sideways or use the arrows", "{n} fotos: desliza hacia el lado o usa las flechas", "{n} fotos: llisca cap al costat o fes servir les fletxes"),
-  "updated": ("Last updated 10 December 2026. If an item is listed as available, it's still available.",
-              "Última actualización: 10 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.",
-              "Darrera actualització: 10 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és."),
+  "updated": ("Last updated 18 December 2026. If an item is listed as available, it's still available.",
+              "Última actualización: 18 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.",
+              "Darrera actualització: 18 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és."),
   "lisbon": ('Also selling in Lisbon: <a href="../lisbon/">see what\'s there</a>.',
              'También vendo cosas en Lisboa: <a href="../lisbon/">échales un vistazo</a>.',
              'També venc coses a Lisboa: <a href="../lisbon/">fes-hi un cop d\'ull</a>.'),
@@ -389,9 +389,9 @@ T = {
 
   # bundles
   "Home gym bundle: €360": ("Pack de gimnasio en casa: 360 €", "Pack de gimnàs a casa: 360 €"),
-  "Includes everything below in this section: PowerBlocks (with the free floor mats), adjustable bench, gymnastics rings, dip belt, hip thrust belt, ab roller and suspension straps.":
-    ("Incluye todo lo que hay debajo en esta sección: las PowerBlock (con las esterillas de regalo), el banco ajustable, las anillas de gimnasia, el cinturón de lastre, el cinturón de hip thrust, la rueda abdominal y las cintas de suspensión.",
-     "Inclou tot el que hi ha a sota en aquesta secció: les PowerBlock (amb les estores de regal), el banc ajustable, les anelles de gimnàstica, el cinturó de llast, el cinturó de hip thrust, la roda abdominal i les cintes de suspensió."),
+  "Includes everything below in this section: PowerBlocks (with the free floor mats), adjustable bench, gymnastics rings, hip thrust belt, ab roller and suspension straps.":
+    ("Incluye todo lo que hay debajo en esta sección: las PowerBlock (con las esterillas de regalo), el banco ajustable, las anillas de gimnasia, el cinturón de hip thrust, la rueda abdominal y las cintas de suspensión.",
+     "Inclou tot el que hi ha a sota en aquesta secció: les PowerBlock (amb les estores de regal), el banc ajustable, les anelles de gimnàstica, el cinturó de hip thrust, la roda abdominal i les cintes de suspensió."),
   "Coffee bundle: €55": ("Pack de café: 55 €", "Pack de cafè: 55 €"),
   "Gooseneck kettle, OXO cold brew maker and Hario cold brew pot.": ("Hervidor de cuello de cisne, cafetera de cold brew OXO y jarra de cold brew Hario.", "Bullidor de coll de cigne, cafetera de cold brew OXO i gerra de cold brew Hario."),
 }
