@@ -397,7 +397,7 @@ T = {
      'Caixes de plàstic apilables amb tapa, grises, blanques i transparents. Algunes amb tancaments blaus.'),
 
   # bundles
-  "Home gym bundle: €360": ("Pack de gimnasio en casa: 360 €", "Pack de gimnàs a casa: 360 €"),
+  "Home gym bundle: €300": ("Pack de gimnasio en casa: 300 €", "Pack de gimnàs a casa: 300 €"),
   "Includes everything below in this section: PowerBlocks (with the free floor mats), adjustable bench, gymnastics rings, hip thrust belt, ab roller and suspension straps.":
     ("Incluye todo lo que hay debajo en esta sección: las PowerBlock (con las esterillas de regalo), el banco ajustable, las anillas de gimnasia, el cinturón de hip thrust, la rueda abdominal y las cintas de suspensión.",
      "Inclou tot el que hi ha a sota en aquesta secció: les PowerBlock (amb les estores de regal), el banc ajustable, les anelles de gimnàstica, el cinturó de hip thrust, la roda abdominal i les cintes de suspensió."),
