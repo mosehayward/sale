@@ -24,9 +24,9 @@ UI = {
   "sold": ("Sold", "Vendido", "Venut"),
   "tap": ("Tap to enlarge", "Toca para ampliar", "Toca per ampliar"),
   "photos": ("{n} photos: swipe sideways or use the arrows", "{n} fotos: desliza hacia el lado o usa las flechas", "{n} fotos: llisca cap al costat o fes servir les fletxes"),
-  "updated": ("Last updated 18 December 2026. If an item is listed as available, it's still available.",
-              "Última actualización: 18 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.",
-              "Darrera actualització: 18 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és."),
+  "updated": ("Last updated 24 December 2026. If an item is listed as available, it's still available.",
+              "Última actualización: 24 de diciembre de 2026. Si algo aparece como disponible, sigue disponible.",
+              "Darrera actualització: 24 de desembre de 2026. Si alguna cosa surt com a disponible, encara ho és."),
   "lisbon": ('Also selling in Lisbon: <a href="../lisbon/">see what\'s there</a>.',
              'También vendo cosas en Lisboa: <a href="../lisbon/">échales un vistazo</a>.',
              'També venc coses a Lisboa: <a href="../lisbon/">fes-hi un cop d\'ull</a>.'),
@@ -244,6 +244,15 @@ T = {
   "Sturdy grey denim apron with a big front pocket.": ("Delantal resistente de tela vaquera gris con un gran bolsillo delantero.", "Davantal resistent de tela texana gris amb una gran butxaca davantera."),
 
   # bags
+  'Osprey Transporter wheeled carry-on, 38 L': ('Maleta de cabina con ruedas Osprey Transporter, 38 L', 'Maleta de cabina amb rodes Osprey Transporter, 38 L'),
+  'Tough black cabin suitcase on two big wheels, made from coated, water-resistant fabric. Opens wide, with a zipped mesh divider, mesh pockets in the lid and straps to hold your clothes down. Separate front compartment with a padded laptop sleeve, plus an outer zip pocket. Grab handles on the top and side. Everything works well.': ('Maleta de cabina negra y resistente con dos ruedas grandes, de tejido recubierto que repele el agua. Se abre del todo y tiene un separador de malla con cremallera, bolsillos de malla en la tapa y correas para sujetar la ropa. Compartimento delantero independiente con funda acolchada para portátil y un bolsillo exterior con cremallera. Asas arriba y en el lateral. Todo funciona bien.', "Maleta de cabina negra i resistent amb dues rodes grans, de teixit recobert que repel·leix l'aigua. S'obre del tot i té un separador de malla amb cremallera, butxaques de malla a la tapa i corretges per subjectar la roba. Compartiment davanter independent amb funda encoixinada per al portàtil i una butxaca exterior amb cremallera. Nanses a dalt i al lateral. Tot funciona bé."),
+  'Minor cosmetic damage: a few white scrape marks on the black material (see the last photo)': ('Daños estéticos leves: algunas marcas blancas de roces en el material negro (ver la última foto)', "Danys estètics lleus: algunes marques blanques de fregades al material negre (vegeu l'última foto)"),
+  '55 × 36 × 23 cm (21.5 × 14 × 9 in)': ('55 × 36 × 23 cm (21,5 × 14 × 9 pulgadas)', '55 × 36 × 23 cm (21,5 × 14 × 9 polzades)'),
+  '2.8 kg': ('2,8 kg', '2,8 kg'),
+  'up to 16"': ('hasta 16"', 'fins a 16"'),
+  'about €210–240': ('unos 210–240 €', 'uns 210–240 €'),
+  'Dimensions': ('Medidas', 'Mides'),
+  'Laptop': ('Portátil', 'Portàtil'),
   "Osprey Transporter Boarding Bag": ("Bolsa de cabina Osprey Transporter Boarding Bag", "Bossa de cabina Osprey Transporter Boarding Bag"),
   "Under-seat cabin bag in Smoke Grey, made from tough coated fabric. Padded laptop sleeve, organiser pockets and a sleeve that slides over a suitcase handle.":
     ("Bolsa de cabina para debajo del asiento en gris humo, de tejido recubierto muy resistente. Funda acolchada para portátil, bolsillos organizadores y una banda para pasarla por el asa de la maleta.",
